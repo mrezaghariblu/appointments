@@ -10,12 +10,6 @@ namespace InventoryApp.Views.AppointmentForms
     {
         private System.ComponentModel.IContainer components = null;
 
-        // Search Controls
-        private GroupBox groupBoxSearch;
-        private TextBox textBoxSearch;
-        private Button buttonSearch;
-        private Button buttonRefresh;
-
         // Data Controls
         private GroupBox groupBoxData;
         private DataGridView dataGridViewAppointments;
@@ -84,10 +78,6 @@ namespace InventoryApp.Views.AppointmentForms
 
         private void InitializeComponent()
         {
-            this.groupBoxSearch = new System.Windows.Forms.GroupBox();
-            this.buttonRefresh = new System.Windows.Forms.Button();
-            this.buttonSearch = new System.Windows.Forms.Button();
-            this.textBoxSearch = new System.Windows.Forms.TextBox();
             this.groupBoxBasicInfo = new System.Windows.Forms.GroupBox();
             this.labelAppointmentType = new System.Windows.Forms.Label();
             this.comboBoxAppointmentType = new System.Windows.Forms.ComboBox();
@@ -115,6 +105,8 @@ namespace InventoryApp.Views.AppointmentForms
             this.labelAppointmentDate = new System.Windows.Forms.Label();
             this.dateTimePickerAppointmentDate = new System.Windows.Forms.DateTimePicker();
             this.groupBoxDetails = new System.Windows.Forms.GroupBox();
+            this.labelMeetingType = new System.Windows.Forms.Label();
+            this.comboBoxMeetingType = new System.Windows.Forms.ComboBox();
             this.labelLocation = new System.Windows.Forms.Label();
             this.comboBoxLocation = new System.Windows.Forms.ComboBox();
             this.labelSubject = new System.Windows.Forms.Label();
@@ -135,58 +127,18 @@ namespace InventoryApp.Views.AppointmentForms
             this.buttonClear = new System.Windows.Forms.Button();
             this.groupBoxData = new System.Windows.Forms.GroupBox();
             this.dataGridViewAppointments = new System.Windows.Forms.DataGridView();
-            this.labelMeetingType = new System.Windows.Forms.Label();
-            this.comboBoxMeetingType = new System.Windows.Forms.ComboBox();
-            this.groupBoxSearch.SuspendLayout();
+            this.textBoxSearch = new System.Windows.Forms.TextBox();
+            this.buttonSearch = new System.Windows.Forms.Button();
+            this.buttonRefresh = new System.Windows.Forms.Button();
+            this.groupBoxSearch = new System.Windows.Forms.GroupBox();
             this.groupBoxBasicInfo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownGroupSize)).BeginInit();
             this.groupBoxDateTime.SuspendLayout();
             this.groupBoxDetails.SuspendLayout();
             this.groupBoxData.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewAppointments)).BeginInit();
+            this.groupBoxSearch.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // groupBoxSearch
-            // 
-            this.groupBoxSearch.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.groupBoxSearch.Controls.Add(this.buttonRefresh);
-            this.groupBoxSearch.Controls.Add(this.buttonSearch);
-            this.groupBoxSearch.Controls.Add(this.textBoxSearch);
-            this.groupBoxSearch.Location = new System.Drawing.Point(12, 12);
-            this.groupBoxSearch.Name = "groupBoxSearch";
-            this.groupBoxSearch.Size = new System.Drawing.Size(1376, 60);
-            this.groupBoxSearch.TabIndex = 0;
-            this.groupBoxSearch.TabStop = false;
-            this.groupBoxSearch.Text = "جستجوی سریع";
-            // 
-            // buttonRefresh
-            // 
-            this.buttonRefresh.Location = new System.Drawing.Point(700, 20);
-            this.buttonRefresh.Name = "buttonRefresh";
-            this.buttonRefresh.Size = new System.Drawing.Size(90, 25);
-            this.buttonRefresh.TabIndex = 3;
-            this.buttonRefresh.Text = "بازخوانی";
-            this.buttonRefresh.UseVisualStyleBackColor = true;
-            this.buttonRefresh.Click += new System.EventHandler(this.buttonRefresh_Click);
-            // 
-            // buttonSearch
-            // 
-            this.buttonSearch.Location = new System.Drawing.Point(800, 20);
-            this.buttonSearch.Name = "buttonSearch";
-            this.buttonSearch.Size = new System.Drawing.Size(90, 25);
-            this.buttonSearch.TabIndex = 2;
-            this.buttonSearch.Text = "جستجو";
-            this.buttonSearch.UseVisualStyleBackColor = true;
-            this.buttonSearch.Click += new System.EventHandler(this.buttonSearch_Click);
-            // 
-            // textBoxSearch
-            // 
-            this.textBoxSearch.Location = new System.Drawing.Point(900, 22);
-            this.textBoxSearch.Name = "textBoxSearch";
-            this.textBoxSearch.Size = new System.Drawing.Size(400, 21);
-            this.textBoxSearch.TabIndex = 1;
-            this.textBoxSearch.KeyDown += new System.Windows.Forms.KeyEventHandler(this.textBoxSearch_KeyDown);
             // 
             // groupBoxBasicInfo
             // 
@@ -203,17 +155,18 @@ namespace InventoryApp.Views.AppointmentForms
             this.groupBoxBasicInfo.Controls.Add(this.numericUpDownGroupSize);
             this.groupBoxBasicInfo.Controls.Add(this.labelGroupDescription);
             this.groupBoxBasicInfo.Controls.Add(this.textBoxGroupDescription);
-            this.groupBoxBasicInfo.Location = new System.Drawing.Point(12, 78);
+            this.groupBoxBasicInfo.Location = new System.Drawing.Point(10, 1);
             this.groupBoxBasicInfo.Name = "groupBoxBasicInfo";
-            this.groupBoxBasicInfo.Size = new System.Drawing.Size(680, 160);
+            this.groupBoxBasicInfo.Size = new System.Drawing.Size(437, 142);
             this.groupBoxBasicInfo.TabIndex = 1;
             this.groupBoxBasicInfo.TabStop = false;
             this.groupBoxBasicInfo.Text = "اطلاعات پایه";
+            this.groupBoxBasicInfo.Enter += new System.EventHandler(this.groupBoxBasicInfo_Enter);
             // 
             // labelAppointmentType
             // 
             this.labelAppointmentType.AutoSize = true;
-            this.labelAppointmentType.Location = new System.Drawing.Point(610, 30);
+            this.labelAppointmentType.Location = new System.Drawing.Point(379, 30);
             this.labelAppointmentType.Name = "labelAppointmentType";
             this.labelAppointmentType.Size = new System.Drawing.Size(56, 13);
             this.labelAppointmentType.TabIndex = 0;
@@ -222,7 +175,7 @@ namespace InventoryApp.Views.AppointmentForms
             // comboBoxAppointmentType
             // 
             this.comboBoxAppointmentType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxAppointmentType.Location = new System.Drawing.Point(450, 27);
+            this.comboBoxAppointmentType.Location = new System.Drawing.Point(223, 27);
             this.comboBoxAppointmentType.Name = "comboBoxAppointmentType";
             this.comboBoxAppointmentType.Size = new System.Drawing.Size(150, 21);
             this.comboBoxAppointmentType.TabIndex = 1;
@@ -230,7 +183,7 @@ namespace InventoryApp.Views.AppointmentForms
             // labelParticipantType
             // 
             this.labelParticipantType.AutoSize = true;
-            this.labelParticipantType.Location = new System.Drawing.Point(380, 30);
+            this.labelParticipantType.Location = new System.Drawing.Point(166, 30);
             this.labelParticipantType.Name = "labelParticipantType";
             this.labelParticipantType.Size = new System.Drawing.Size(47, 13);
             this.labelParticipantType.TabIndex = 2;
@@ -239,7 +192,7 @@ namespace InventoryApp.Views.AppointmentForms
             // comboBoxParticipantType
             // 
             this.comboBoxParticipantType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxParticipantType.Location = new System.Drawing.Point(220, 27);
+            this.comboBoxParticipantType.Location = new System.Drawing.Point(11, 26);
             this.comboBoxParticipantType.Name = "comboBoxParticipantType";
             this.comboBoxParticipantType.Size = new System.Drawing.Size(150, 21);
             this.comboBoxParticipantType.TabIndex = 3;
@@ -248,7 +201,7 @@ namespace InventoryApp.Views.AppointmentForms
             // labelIndividual
             // 
             this.labelIndividual.AutoSize = true;
-            this.labelIndividual.Location = new System.Drawing.Point(606, 66);
+            this.labelIndividual.Location = new System.Drawing.Point(382, 66);
             this.labelIndividual.Name = "labelIndividual";
             this.labelIndividual.Size = new System.Drawing.Size(22, 13);
             this.labelIndividual.TabIndex = 4;
@@ -258,15 +211,15 @@ namespace InventoryApp.Views.AppointmentForms
             // 
             this.comboBoxIndividual.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBoxIndividual.Enabled = false;
-            this.comboBoxIndividual.Location = new System.Drawing.Point(350, 62);
+            this.comboBoxIndividual.Location = new System.Drawing.Point(223, 62);
             this.comboBoxIndividual.Name = "comboBoxIndividual";
-            this.comboBoxIndividual.Size = new System.Drawing.Size(250, 21);
+            this.comboBoxIndividual.Size = new System.Drawing.Size(150, 21);
             this.comboBoxIndividual.TabIndex = 5;
             // 
             // labelOrganization
             // 
             this.labelOrganization.AutoSize = true;
-            this.labelOrganization.Location = new System.Drawing.Point(297, 65);
+            this.labelOrganization.Location = new System.Drawing.Point(172, 65);
             this.labelOrganization.Name = "labelOrganization";
             this.labelOrganization.Size = new System.Drawing.Size(41, 13);
             this.labelOrganization.TabIndex = 6;
@@ -276,15 +229,15 @@ namespace InventoryApp.Views.AppointmentForms
             // 
             this.comboBoxOrganization.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBoxOrganization.Enabled = false;
-            this.comboBoxOrganization.Location = new System.Drawing.Point(20, 62);
+            this.comboBoxOrganization.Location = new System.Drawing.Point(11, 61);
             this.comboBoxOrganization.Name = "comboBoxOrganization";
-            this.comboBoxOrganization.Size = new System.Drawing.Size(270, 21);
+            this.comboBoxOrganization.Size = new System.Drawing.Size(150, 21);
             this.comboBoxOrganization.TabIndex = 7;
             // 
             // checkBoxIsGroupMeeting
             // 
             this.checkBoxIsGroupMeeting.AutoSize = true;
-            this.checkBoxIsGroupMeeting.Location = new System.Drawing.Point(580, 100);
+            this.checkBoxIsGroupMeeting.Location = new System.Drawing.Point(337, 103);
             this.checkBoxIsGroupMeeting.Name = "checkBoxIsGroupMeeting";
             this.checkBoxIsGroupMeeting.Size = new System.Drawing.Size(94, 17);
             this.checkBoxIsGroupMeeting.TabIndex = 8;
@@ -295,7 +248,7 @@ namespace InventoryApp.Views.AppointmentForms
             // labelGroupSize
             // 
             this.labelGroupSize.AutoSize = true;
-            this.labelGroupSize.Location = new System.Drawing.Point(490, 102);
+            this.labelGroupSize.Location = new System.Drawing.Point(299, 106);
             this.labelGroupSize.Name = "labelGroupSize";
             this.labelGroupSize.Size = new System.Drawing.Size(30, 13);
             this.labelGroupSize.TabIndex = 9;
@@ -304,7 +257,7 @@ namespace InventoryApp.Views.AppointmentForms
             // numericUpDownGroupSize
             // 
             this.numericUpDownGroupSize.Enabled = false;
-            this.numericUpDownGroupSize.Location = new System.Drawing.Point(420, 100);
+            this.numericUpDownGroupSize.Location = new System.Drawing.Point(223, 102);
             this.numericUpDownGroupSize.Minimum = new decimal(new int[] {
             1,
             0,
@@ -322,7 +275,7 @@ namespace InventoryApp.Views.AppointmentForms
             // labelGroupDescription
             // 
             this.labelGroupDescription.AutoSize = true;
-            this.labelGroupDescription.Location = new System.Drawing.Point(300, 105);
+            this.labelGroupDescription.Location = new System.Drawing.Point(166, 105);
             this.labelGroupDescription.Name = "labelGroupDescription";
             this.labelGroupDescription.Size = new System.Drawing.Size(47, 13);
             this.labelGroupDescription.TabIndex = 11;
@@ -331,11 +284,12 @@ namespace InventoryApp.Views.AppointmentForms
             // textBoxGroupDescription
             // 
             this.textBoxGroupDescription.Enabled = false;
-            this.textBoxGroupDescription.Location = new System.Drawing.Point(20, 102);
+            this.textBoxGroupDescription.Location = new System.Drawing.Point(11, 97);
             this.textBoxGroupDescription.Multiline = true;
             this.textBoxGroupDescription.Name = "textBoxGroupDescription";
-            this.textBoxGroupDescription.Size = new System.Drawing.Size(270, 40);
+            this.textBoxGroupDescription.Size = new System.Drawing.Size(150, 34);
             this.textBoxGroupDescription.TabIndex = 12;
+            this.textBoxGroupDescription.TextChanged += new System.EventHandler(this.textBoxGroupDescription_TextChanged);
             // 
             // groupBoxDateTime
             // 
@@ -351,9 +305,9 @@ namespace InventoryApp.Views.AppointmentForms
             this.groupBoxDateTime.Controls.Add(this.textBoxShamsiDate);
             this.groupBoxDateTime.Controls.Add(this.labelAppointmentDate);
             this.groupBoxDateTime.Controls.Add(this.dateTimePickerAppointmentDate);
-            this.groupBoxDateTime.Location = new System.Drawing.Point(708, 78);
+            this.groupBoxDateTime.Location = new System.Drawing.Point(454, 1);
             this.groupBoxDateTime.Name = "groupBoxDateTime";
-            this.groupBoxDateTime.Size = new System.Drawing.Size(680, 160);
+            this.groupBoxDateTime.Size = new System.Drawing.Size(395, 142);
             this.groupBoxDateTime.TabIndex = 2;
             this.groupBoxDateTime.TabStop = false;
             this.groupBoxDateTime.Text = "زمان‌بندی";
@@ -361,7 +315,7 @@ namespace InventoryApp.Views.AppointmentForms
             // checkBoxActualEndTime
             // 
             this.checkBoxActualEndTime.AutoSize = true;
-            this.checkBoxActualEndTime.Location = new System.Drawing.Point(300, 100);
+            this.checkBoxActualEndTime.Location = new System.Drawing.Point(110, 96);
             this.checkBoxActualEndTime.Name = "checkBoxActualEndTime";
             this.checkBoxActualEndTime.Size = new System.Drawing.Size(78, 17);
             this.checkBoxActualEndTime.TabIndex = 11;
@@ -373,7 +327,7 @@ namespace InventoryApp.Views.AppointmentForms
             // 
             this.dateTimePickerActualEndTime.Enabled = false;
             this.dateTimePickerActualEndTime.Format = System.Windows.Forms.DateTimePickerFormat.Time;
-            this.dateTimePickerActualEndTime.Location = new System.Drawing.Point(190, 98);
+            this.dateTimePickerActualEndTime.Location = new System.Drawing.Point(5, 94);
             this.dateTimePickerActualEndTime.Name = "dateTimePickerActualEndTime";
             this.dateTimePickerActualEndTime.ShowUpDown = true;
             this.dateTimePickerActualEndTime.Size = new System.Drawing.Size(100, 21);
@@ -382,7 +336,7 @@ namespace InventoryApp.Views.AppointmentForms
             // checkBoxActualStartTime
             // 
             this.checkBoxActualStartTime.AutoSize = true;
-            this.checkBoxActualStartTime.Location = new System.Drawing.Point(500, 100);
+            this.checkBoxActualStartTime.Location = new System.Drawing.Point(302, 96);
             this.checkBoxActualStartTime.Name = "checkBoxActualStartTime";
             this.checkBoxActualStartTime.Size = new System.Drawing.Size(87, 17);
             this.checkBoxActualStartTime.TabIndex = 9;
@@ -394,7 +348,7 @@ namespace InventoryApp.Views.AppointmentForms
             // 
             this.dateTimePickerActualStartTime.Enabled = false;
             this.dateTimePickerActualStartTime.Format = System.Windows.Forms.DateTimePickerFormat.Time;
-            this.dateTimePickerActualStartTime.Location = new System.Drawing.Point(390, 98);
+            this.dateTimePickerActualStartTime.Location = new System.Drawing.Point(198, 94);
             this.dateTimePickerActualStartTime.Name = "dateTimePickerActualStartTime";
             this.dateTimePickerActualStartTime.ShowUpDown = true;
             this.dateTimePickerActualStartTime.Size = new System.Drawing.Size(100, 21);
@@ -403,7 +357,7 @@ namespace InventoryApp.Views.AppointmentForms
             // labelEndTime
             // 
             this.labelEndTime.AutoSize = true;
-            this.labelEndTime.Location = new System.Drawing.Point(430, 65);
+            this.labelEndTime.Location = new System.Drawing.Point(110, 62);
             this.labelEndTime.Name = "labelEndTime";
             this.labelEndTime.Size = new System.Drawing.Size(49, 13);
             this.labelEndTime.TabIndex = 13;
@@ -412,7 +366,7 @@ namespace InventoryApp.Views.AppointmentForms
             // dateTimePickerEndTime
             // 
             this.dateTimePickerEndTime.Format = System.Windows.Forms.DateTimePickerFormat.Time;
-            this.dateTimePickerEndTime.Location = new System.Drawing.Point(320, 62);
+            this.dateTimePickerEndTime.Location = new System.Drawing.Point(5, 59);
             this.dateTimePickerEndTime.Name = "dateTimePickerEndTime";
             this.dateTimePickerEndTime.ShowUpDown = true;
             this.dateTimePickerEndTime.Size = new System.Drawing.Size(100, 21);
@@ -421,7 +375,7 @@ namespace InventoryApp.Views.AppointmentForms
             // labelStartTime
             // 
             this.labelStartTime.AutoSize = true;
-            this.labelStartTime.Location = new System.Drawing.Point(610, 65);
+            this.labelStartTime.Location = new System.Drawing.Point(304, 61);
             this.labelStartTime.Name = "labelStartTime";
             this.labelStartTime.Size = new System.Drawing.Size(58, 13);
             this.labelStartTime.TabIndex = 14;
@@ -430,7 +384,7 @@ namespace InventoryApp.Views.AppointmentForms
             // dateTimePickerStartTime
             // 
             this.dateTimePickerStartTime.Format = System.Windows.Forms.DateTimePickerFormat.Time;
-            this.dateTimePickerStartTime.Location = new System.Drawing.Point(500, 62);
+            this.dateTimePickerStartTime.Location = new System.Drawing.Point(198, 58);
             this.dateTimePickerStartTime.Name = "dateTimePickerStartTime";
             this.dateTimePickerStartTime.ShowUpDown = true;
             this.dateTimePickerStartTime.Size = new System.Drawing.Size(100, 21);
@@ -438,7 +392,7 @@ namespace InventoryApp.Views.AppointmentForms
             // 
             // textBoxShamsiDate
             // 
-            this.textBoxShamsiDate.Location = new System.Drawing.Point(270, 27);
+            this.textBoxShamsiDate.Location = new System.Drawing.Point(5, 23);
             this.textBoxShamsiDate.Name = "textBoxShamsiDate";
             this.textBoxShamsiDate.ReadOnly = true;
             this.textBoxShamsiDate.Size = new System.Drawing.Size(100, 21);
@@ -447,7 +401,7 @@ namespace InventoryApp.Views.AppointmentForms
             // labelAppointmentDate
             // 
             this.labelAppointmentDate.AutoSize = true;
-            this.labelAppointmentDate.Location = new System.Drawing.Point(610, 30);
+            this.labelAppointmentDate.Location = new System.Drawing.Point(308, 26);
             this.labelAppointmentDate.Name = "labelAppointmentDate";
             this.labelAppointmentDate.Size = new System.Drawing.Size(28, 13);
             this.labelAppointmentDate.TabIndex = 15;
@@ -455,7 +409,7 @@ namespace InventoryApp.Views.AppointmentForms
             // 
             // dateTimePickerAppointmentDate
             // 
-            this.dateTimePickerAppointmentDate.Location = new System.Drawing.Point(450, 27);
+            this.dateTimePickerAppointmentDate.Location = new System.Drawing.Point(148, 23);
             this.dateTimePickerAppointmentDate.Name = "dateTimePickerAppointmentDate";
             this.dateTimePickerAppointmentDate.Size = new System.Drawing.Size(150, 21);
             this.dateTimePickerAppointmentDate.TabIndex = 1;
@@ -485,17 +439,35 @@ namespace InventoryApp.Views.AppointmentForms
             this.groupBoxDetails.Controls.Add(this.buttonUpdate);
             this.groupBoxDetails.Controls.Add(this.buttonDelete);
             this.groupBoxDetails.Controls.Add(this.buttonClear);
-            this.groupBoxDetails.Location = new System.Drawing.Point(12, 244);
+            this.groupBoxDetails.Location = new System.Drawing.Point(10, 149);
             this.groupBoxDetails.Name = "groupBoxDetails";
-            this.groupBoxDetails.Size = new System.Drawing.Size(1376, 183);
+            this.groupBoxDetails.Size = new System.Drawing.Size(839, 144);
             this.groupBoxDetails.TabIndex = 3;
             this.groupBoxDetails.TabStop = false;
             this.groupBoxDetails.Text = "جزئیات ملاقات";
             // 
+            // labelMeetingType
+            // 
+            this.labelMeetingType.AutoSize = true;
+            this.labelMeetingType.Location = new System.Drawing.Point(783, 64);
+            this.labelMeetingType.Name = "labelMeetingType";
+            this.labelMeetingType.Size = new System.Drawing.Size(54, 13);
+            this.labelMeetingType.TabIndex = 24;
+            this.labelMeetingType.Text = "نوع جلسه";
+            // 
+            // comboBoxMeetingType
+            // 
+            this.comboBoxMeetingType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboBoxMeetingType.Location = new System.Drawing.Point(629, 60);
+            this.comboBoxMeetingType.Name = "comboBoxMeetingType";
+            this.comboBoxMeetingType.Size = new System.Drawing.Size(150, 21);
+            this.comboBoxMeetingType.TabIndex = 25;
+            this.comboBoxMeetingType.SelectedIndexChanged += new System.EventHandler(this.comboBoxMeetingType_SelectedIndexChanged);
+            // 
             // labelLocation
             // 
             this.labelLocation.AutoSize = true;
-            this.labelLocation.Location = new System.Drawing.Point(1310, 30);
+            this.labelLocation.Location = new System.Drawing.Point(785, 28);
             this.labelLocation.Name = "labelLocation";
             this.labelLocation.Size = new System.Drawing.Size(29, 13);
             this.labelLocation.TabIndex = 0;
@@ -504,15 +476,15 @@ namespace InventoryApp.Views.AppointmentForms
             // comboBoxLocation
             // 
             this.comboBoxLocation.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxLocation.Location = new System.Drawing.Point(1050, 27);
+            this.comboBoxLocation.Location = new System.Drawing.Point(629, 24);
             this.comboBoxLocation.Name = "comboBoxLocation";
-            this.comboBoxLocation.Size = new System.Drawing.Size(250, 21);
+            this.comboBoxLocation.Size = new System.Drawing.Size(150, 21);
             this.comboBoxLocation.TabIndex = 1;
             // 
             // labelSubject
             // 
             this.labelSubject.AutoSize = true;
-            this.labelSubject.Location = new System.Drawing.Point(996, 30);
+            this.labelSubject.Location = new System.Drawing.Point(575, 27);
             this.labelSubject.Name = "labelSubject";
             this.labelSubject.Size = new System.Drawing.Size(39, 13);
             this.labelSubject.TabIndex = 2;
@@ -520,15 +492,15 @@ namespace InventoryApp.Views.AppointmentForms
             // 
             // textBoxSubject
             // 
-            this.textBoxSubject.Location = new System.Drawing.Point(766, 27);
+            this.textBoxSubject.Location = new System.Drawing.Point(483, 24);
             this.textBoxSubject.Name = "textBoxSubject";
-            this.textBoxSubject.Size = new System.Drawing.Size(220, 21);
+            this.textBoxSubject.Size = new System.Drawing.Size(90, 21);
             this.textBoxSubject.TabIndex = 2;
             // 
             // labelDescription
             // 
             this.labelDescription.AutoSize = true;
-            this.labelDescription.Location = new System.Drawing.Point(996, 65);
+            this.labelDescription.Location = new System.Drawing.Point(576, 60);
             this.labelDescription.Name = "labelDescription";
             this.labelDescription.Size = new System.Drawing.Size(47, 13);
             this.labelDescription.TabIndex = 3;
@@ -536,16 +508,16 @@ namespace InventoryApp.Views.AppointmentForms
             // 
             // textBoxDescription
             // 
-            this.textBoxDescription.Location = new System.Drawing.Point(487, 62);
+            this.textBoxDescription.Location = new System.Drawing.Point(293, 59);
             this.textBoxDescription.Multiline = true;
             this.textBoxDescription.Name = "textBoxDescription";
-            this.textBoxDescription.Size = new System.Drawing.Size(499, 60);
+            this.textBoxDescription.Size = new System.Drawing.Size(280, 34);
             this.textBoxDescription.TabIndex = 3;
             // 
             // labelStatus
             // 
             this.labelStatus.AutoSize = true;
-            this.labelStatus.Location = new System.Drawing.Point(198, 30);
+            this.labelStatus.Location = new System.Drawing.Point(102, 25);
             this.labelStatus.Name = "labelStatus";
             this.labelStatus.Size = new System.Drawing.Size(41, 13);
             this.labelStatus.TabIndex = 5;
@@ -554,15 +526,15 @@ namespace InventoryApp.Views.AppointmentForms
             // comboBoxStatus
             // 
             this.comboBoxStatus.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxStatus.Location = new System.Drawing.Point(21, 27);
+            this.comboBoxStatus.Location = new System.Drawing.Point(8, 24);
             this.comboBoxStatus.Name = "comboBoxStatus";
-            this.comboBoxStatus.Size = new System.Drawing.Size(170, 21);
+            this.comboBoxStatus.Size = new System.Drawing.Size(90, 21);
             this.comboBoxStatus.TabIndex = 5;
             // 
             // labelPriority
             // 
             this.labelPriority.AutoSize = true;
-            this.labelPriority.Location = new System.Drawing.Point(411, 30);
+            this.labelPriority.Location = new System.Drawing.Point(244, 27);
             this.labelPriority.Name = "labelPriority";
             this.labelPriority.Size = new System.Drawing.Size(36, 13);
             this.labelPriority.TabIndex = 6;
@@ -572,16 +544,16 @@ namespace InventoryApp.Views.AppointmentForms
             // comboBoxPriority
             // 
             this.comboBoxPriority.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxPriority.Location = new System.Drawing.Point(248, 27);
+            this.comboBoxPriority.Location = new System.Drawing.Point(151, 24);
             this.comboBoxPriority.Name = "comboBoxPriority";
-            this.comboBoxPriority.Size = new System.Drawing.Size(157, 21);
+            this.comboBoxPriority.Size = new System.Drawing.Size(90, 21);
             this.comboBoxPriority.TabIndex = 6;
             this.comboBoxPriority.SelectedIndexChanged += new System.EventHandler(this.comboBoxPriority_SelectedIndexChanged);
             // 
             // labelAccompanying
             // 
             this.labelAccompanying.AutoSize = true;
-            this.labelAccompanying.Location = new System.Drawing.Point(667, 32);
+            this.labelAccompanying.Location = new System.Drawing.Point(387, 27);
             this.labelAccompanying.Name = "labelAccompanying";
             this.labelAccompanying.Size = new System.Drawing.Size(88, 13);
             this.labelAccompanying.TabIndex = 7;
@@ -590,15 +562,15 @@ namespace InventoryApp.Views.AppointmentForms
             // 
             // textBoxAccompanyingPersons
             // 
-            this.textBoxAccompanyingPersons.Location = new System.Drawing.Point(487, 27);
+            this.textBoxAccompanyingPersons.Location = new System.Drawing.Point(293, 24);
             this.textBoxAccompanyingPersons.Name = "textBoxAccompanyingPersons";
-            this.textBoxAccompanyingPersons.Size = new System.Drawing.Size(169, 21);
+            this.textBoxAccompanyingPersons.Size = new System.Drawing.Size(90, 21);
             this.textBoxAccompanyingPersons.TabIndex = 7;
             // 
             // labelNotes
             // 
             this.labelNotes.AutoSize = true;
-            this.labelNotes.Location = new System.Drawing.Point(410, 65);
+            this.labelNotes.Location = new System.Drawing.Point(244, 60);
             this.labelNotes.Name = "labelNotes";
             this.labelNotes.Size = new System.Drawing.Size(47, 13);
             this.labelNotes.TabIndex = 8;
@@ -606,15 +578,15 @@ namespace InventoryApp.Views.AppointmentForms
             // 
             // textBoxNotes
             // 
-            this.textBoxNotes.Location = new System.Drawing.Point(21, 62);
+            this.textBoxNotes.Location = new System.Drawing.Point(8, 59);
             this.textBoxNotes.Multiline = true;
             this.textBoxNotes.Name = "textBoxNotes";
-            this.textBoxNotes.Size = new System.Drawing.Size(384, 60);
+            this.textBoxNotes.Size = new System.Drawing.Size(233, 34);
             this.textBoxNotes.TabIndex = 8;
             // 
             // buttonAdd
             // 
-            this.buttonAdd.Location = new System.Drawing.Point(381, 143);
+            this.buttonAdd.Location = new System.Drawing.Point(368, 104);
             this.buttonAdd.Name = "buttonAdd";
             this.buttonAdd.Size = new System.Drawing.Size(85, 28);
             this.buttonAdd.TabIndex = 20;
@@ -624,7 +596,7 @@ namespace InventoryApp.Views.AppointmentForms
             // 
             // buttonUpdate
             // 
-            this.buttonUpdate.Location = new System.Drawing.Point(266, 143);
+            this.buttonUpdate.Location = new System.Drawing.Point(253, 104);
             this.buttonUpdate.Name = "buttonUpdate";
             this.buttonUpdate.Size = new System.Drawing.Size(100, 28);
             this.buttonUpdate.TabIndex = 21;
@@ -634,7 +606,7 @@ namespace InventoryApp.Views.AppointmentForms
             // 
             // buttonDelete
             // 
-            this.buttonDelete.Location = new System.Drawing.Point(141, 143);
+            this.buttonDelete.Location = new System.Drawing.Point(128, 104);
             this.buttonDelete.Name = "buttonDelete";
             this.buttonDelete.Size = new System.Drawing.Size(110, 28);
             this.buttonDelete.TabIndex = 22;
@@ -644,7 +616,7 @@ namespace InventoryApp.Views.AppointmentForms
             // 
             // buttonClear
             // 
-            this.buttonClear.Location = new System.Drawing.Point(21, 143);
+            this.buttonClear.Location = new System.Drawing.Point(8, 104);
             this.buttonClear.Name = "buttonClear";
             this.buttonClear.Size = new System.Drawing.Size(110, 28);
             this.buttonClear.TabIndex = 23;
@@ -658,17 +630,19 @@ namespace InventoryApp.Views.AppointmentForms
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.groupBoxData.Controls.Add(this.dataGridViewAppointments);
-            this.groupBoxData.Location = new System.Drawing.Point(12, 433);
+            this.groupBoxData.Location = new System.Drawing.Point(10, 357);
             this.groupBoxData.Name = "groupBoxData";
-            this.groupBoxData.Size = new System.Drawing.Size(1376, 447);
+            this.groupBoxData.Size = new System.Drawing.Size(839, 270);
             this.groupBoxData.TabIndex = 4;
             this.groupBoxData.TabStop = false;
             this.groupBoxData.Text = "فهرست ملاقات‌ها";
+            this.groupBoxData.Enter += new System.EventHandler(this.groupBoxData_Enter);
             // 
             // dataGridViewAppointments
             // 
             this.dataGridViewAppointments.AllowUserToAddRows = false;
             this.dataGridViewAppointments.AllowUserToDeleteRows = false;
+            this.dataGridViewAppointments.AllowUserToOrderColumns = true;
             this.dataGridViewAppointments.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
@@ -679,27 +653,51 @@ namespace InventoryApp.Views.AppointmentForms
             this.dataGridViewAppointments.ReadOnly = true;
             this.dataGridViewAppointments.RowTemplate.Height = 24;
             this.dataGridViewAppointments.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dataGridViewAppointments.Size = new System.Drawing.Size(1359, 420);
+            this.dataGridViewAppointments.Size = new System.Drawing.Size(822, 243);
             this.dataGridViewAppointments.TabIndex = 0;
             this.dataGridViewAppointments.SelectionChanged += new System.EventHandler(this.dataGridViewAppointments_SelectionChanged);
             // 
-            // labelMeetingType
+            // textBoxSearch
             // 
-            this.labelMeetingType.AutoSize = true;
-            this.labelMeetingType.Location = new System.Drawing.Point(1310, 66);
-            this.labelMeetingType.Name = "labelMeetingType";
-            this.labelMeetingType.Size = new System.Drawing.Size(54, 13);
-            this.labelMeetingType.TabIndex = 24;
-            this.labelMeetingType.Text = "نوع جلسه";
+            this.textBoxSearch.Location = new System.Drawing.Point(430, 21);
+            this.textBoxSearch.Name = "textBoxSearch";
+            this.textBoxSearch.Size = new System.Drawing.Size(400, 21);
+            this.textBoxSearch.TabIndex = 1;
+            this.textBoxSearch.KeyDown += new System.Windows.Forms.KeyEventHandler(this.textBoxSearch_KeyDown);
             // 
-            // comboBoxMeetingType
+            // buttonSearch
             // 
-            this.comboBoxMeetingType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxMeetingType.Location = new System.Drawing.Point(1050, 63);
-            this.comboBoxMeetingType.Name = "comboBoxMeetingType";
-            this.comboBoxMeetingType.Size = new System.Drawing.Size(250, 21);
-            this.comboBoxMeetingType.TabIndex = 25;
-            this.comboBoxMeetingType.SelectedIndexChanged += new System.EventHandler(this.comboBoxMeetingType_SelectedIndexChanged);
+            this.buttonSearch.Location = new System.Drawing.Point(330, 19);
+            this.buttonSearch.Name = "buttonSearch";
+            this.buttonSearch.Size = new System.Drawing.Size(90, 25);
+            this.buttonSearch.TabIndex = 2;
+            this.buttonSearch.Text = "جستجو";
+            this.buttonSearch.UseVisualStyleBackColor = true;
+            this.buttonSearch.Click += new System.EventHandler(this.buttonSearch_Click);
+            // 
+            // buttonRefresh
+            // 
+            this.buttonRefresh.Location = new System.Drawing.Point(230, 19);
+            this.buttonRefresh.Name = "buttonRefresh";
+            this.buttonRefresh.Size = new System.Drawing.Size(90, 25);
+            this.buttonRefresh.TabIndex = 3;
+            this.buttonRefresh.Text = "بازخوانی";
+            this.buttonRefresh.UseVisualStyleBackColor = true;
+            this.buttonRefresh.Click += new System.EventHandler(this.buttonRefresh_Click);
+            // 
+            // groupBoxSearch
+            // 
+            this.groupBoxSearch.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.groupBoxSearch.Controls.Add(this.buttonRefresh);
+            this.groupBoxSearch.Controls.Add(this.buttonSearch);
+            this.groupBoxSearch.Controls.Add(this.textBoxSearch);
+            this.groupBoxSearch.Location = new System.Drawing.Point(10, 299);
+            this.groupBoxSearch.Name = "groupBoxSearch";
+            this.groupBoxSearch.Size = new System.Drawing.Size(839, 52);
+            this.groupBoxSearch.TabIndex = 0;
+            this.groupBoxSearch.TabStop = false;
+            this.groupBoxSearch.Text = "جستجوی سریع";
             // 
             // AppointmentForm
             // 
@@ -707,7 +705,7 @@ namespace InventoryApp.Views.AppointmentForms
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
             this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.ClientSize = new System.Drawing.Size(1400, 881);
+            this.ClientSize = new System.Drawing.Size(864, 681);
             this.Controls.Add(this.groupBoxSearch);
             this.Controls.Add(this.groupBoxBasicInfo);
             this.Controls.Add(this.groupBoxDateTime);
@@ -719,8 +717,6 @@ namespace InventoryApp.Views.AppointmentForms
             this.RightToLeftLayout = true;
             this.StartPosition = System.Windows.Forms.FormStartPosition.WindowsDefaultBounds;
             this.Text = "مدیریت ملاقات‌ها";
-            this.groupBoxSearch.ResumeLayout(false);
-            this.groupBoxSearch.PerformLayout();
             this.groupBoxBasicInfo.ResumeLayout(false);
             this.groupBoxBasicInfo.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownGroupSize)).EndInit();
@@ -730,11 +726,17 @@ namespace InventoryApp.Views.AppointmentForms
             this.groupBoxDetails.PerformLayout();
             this.groupBoxData.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewAppointments)).EndInit();
+            this.groupBoxSearch.ResumeLayout(false);
+            this.groupBoxSearch.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         private Label labelMeetingType;
         private ComboBox comboBoxMeetingType;
+        private TextBox textBoxSearch;
+        private Button buttonSearch;
+        private Button buttonRefresh;
+        private GroupBox groupBoxSearch;
     }
 }

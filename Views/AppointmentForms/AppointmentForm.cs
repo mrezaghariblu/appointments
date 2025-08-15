@@ -19,17 +19,18 @@ namespace InventoryApp.Views.AppointmentForms
         private readonly IExtendedService<Organization> _organizationService;
         private readonly IExtendedService<Location> _locationService;
         private BindingSource appointmentBindingSource = new BindingSource();
+        private bool isEditMode = false;
+        private int currentAppointmentId = 0;
 
         public AppointmentForm()
         {
             InitializeComponent();
 
-            // ساخت دستی DbContext و UnitOfWork (مثل LocationForm)
+            // ساخت دستی DbContext و UnitOfWork
             var context = new Database1Entities();
             var unitOfWork = new UnitOfWork(context);
 
-            // سرویس‌ها را دستی می‌سازیم.
-            // توجه: ExtendedService را باید با نام واقعی پیاده‌ساز IExtendedService در پروژه‌تان جایگزین کنید
+            // ایجاد سرویس‌ها
             _appointmentService = new ExtendedService<Appointment>(unitOfWork);
             _individualService = new ExtendedService<Individual>(unitOfWork);
             _organizationService = new ExtendedService<Organization>(unitOfWork);
@@ -38,11 +39,14 @@ namespace InventoryApp.Views.AppointmentForms
             // تنظیمات UI و بارگذاری اولیه
             SetupDataGridView();
             SetupDatePickers();
+            SetupResponsiveLayout();
 
-            // بارگذاری داده‌ها (fire-and-forget برای سازگاری با فرم)
+            // بارگذاری داده‌ها
             _ = LoadDropdowns();
             _ = LoadData();
         }
+
+        #region UI Setup Methods
 
         private void SetupDataGridView()
         {
@@ -52,25 +56,105 @@ namespace InventoryApp.Views.AppointmentForms
 
             dataGridViewAppointments.Columns.Clear();
 
-            // ستون‌های DataGridView بر اساس AppointmentSearchView (در صورت نیاز آنها را تغییر دهید)
-            dataGridViewAppointments.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "AppointmentID", HeaderText = "شناسه", Name = "AppointmentID", Width = 80, ReadOnly = true });
-            dataGridViewAppointments.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "AppointmentDateShamsi", HeaderText = "تاریخ", Name = "AppointmentDateShamsi", Width = 100 });
-            dataGridViewAppointments.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "AppointmentType", HeaderText = "نوع ملاقات", Name = "AppointmentType", Width = 100 });
-            dataGridViewAppointments.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "ParticipantName", HeaderText = "طرف ملاقات", Name = "ParticipantName", Width = 150 });
-            dataGridViewAppointments.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "NationalCode", HeaderText = "کد ملی", Name = "NationalCode", Width = 100 });
-            dataGridViewAppointments.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "Position", HeaderText = "سمت", Name = "Position", Width = 120 });
-            dataGridViewAppointments.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "ParticipantType", HeaderText = "نوع حضور", Name = "ParticipantType", Width = 100 });
-            dataGridViewAppointments.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "Subject", HeaderText = "موضوع", Name = "Subject", Width = 200 });
-            dataGridViewAppointments.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "LocationName", HeaderText = "مکان", Name = "LocationName", Width = 120 });
-            dataGridViewAppointments.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "ScheduledStartTime", HeaderText = "شروع", Name = "ScheduledStartTime", Width = 80 });
-            dataGridViewAppointments.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "ScheduledEndTime", HeaderText = "پایان", Name = "ScheduledEndTime", Width = 80 });
-            dataGridViewAppointments.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "AppointmentStatus", HeaderText = "وضعیت", Name = "AppointmentStatus", Width = 100 });
-            dataGridViewAppointments.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "Priority", HeaderText = "اولویت", Name = "Priority", Width = 80 });
+            // ستون‌های DataGridView بر اساس AppointmentSearchView
+            dataGridViewAppointments.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "AppointmentID",
+                HeaderText = "شناسه",
+                Name = "AppointmentID",
+                Width = 80,
+                ReadOnly = true,
+                Visible = false // مخفی کردن شناسه
+            });
+
+            dataGridViewAppointments.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "تاریخ_شمسی",
+                HeaderText = "تاریخ",
+                Name = "ShamsiDate",
+                Width = 100
+            });
+
+            dataGridViewAppointments.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "نوع_ملاقات",
+                HeaderText = "نوع ملاقات",
+                Name = "AppointmentType",
+                Width = 100
+            });
+
+            dataGridViewAppointments.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "نام_طرف_ملاقات",
+                HeaderText = "طرف ملاقات",
+                Name = "ParticipantName",
+                MinimumWidth = 150,
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill,
+                FillWeight = 20
+            });
+
+            dataGridViewAppointments.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "کد_ملی_شناسه",
+                HeaderText = "کد ملی/شناسه",
+                Name = "NationalCode",
+                Width = 120
+            });
+
+            dataGridViewAppointments.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "موضوع",
+                HeaderText = "موضوع",
+                Name = "Subject",
+                MinimumWidth = 200,
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill,
+                FillWeight = 30
+            });
+
+            dataGridViewAppointments.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "مکان",
+                HeaderText = "مکان",
+                Name = "LocationName",
+                Width = 120
+            });
+
+            dataGridViewAppointments.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "زمان_شروع",
+                HeaderText = "شروع",
+                Name = "StartTime",
+                Width = 80
+            });
+
+            dataGridViewAppointments.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "زمان_پایان",
+                HeaderText = "پایان",
+                Name = "EndTime",
+                Width = 80
+            });
+
+            dataGridViewAppointments.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "وضعیت",
+                HeaderText = "وضعیت",
+                Name = "Status",
+                Width = 100
+            });
+
+            dataGridViewAppointments.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "اولویت",
+                HeaderText = "اولویت",
+                Name = "Priority",
+                Width = 80
+            });
         }
 
         private void SetupDatePickers()
         {
-            // تنظیم DateTimePicker ها برای تاریخ شمسی (نمایش ساده)
+            // تنظیم DateTimePicker ها
             dateTimePickerAppointmentDate.Format = DateTimePickerFormat.Custom;
             dateTimePickerAppointmentDate.CustomFormat = "yyyy/MM/dd";
 
@@ -88,13 +172,50 @@ namespace InventoryApp.Views.AppointmentForms
             dateTimePickerActualEndTime.ShowUpDown = true;
         }
 
-        private async System.Threading.Tasks.Task LoadDropdowns()
+        private void SetupResponsiveLayout()
+        {
+            // تنظیمات ریسپانسیو برای فرم
+            this.WindowState = FormWindowState.Maximized;
+            this.MinimumSize = new Size(1200, 700);
+
+            // تنظیم Anchor برای کنترل‌ها
+            SetupAnchors();
+        }
+
+        private void SetupAnchors()
+        {
+            // Search GroupBox
+            groupBoxSearch.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+
+            // Basic Info GroupBox
+            groupBoxBasicInfo.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+
+            // DateTime GroupBox
+            groupBoxDateTime.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+
+            // Details GroupBox
+            groupBoxDetails.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+
+            // Data GroupBox
+            groupBoxData.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+
+            // DataGridView
+            dataGridViewAppointments.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        }
+
+        #endregion
+
+        #region Data Loading Methods
+
+        private async Task LoadDropdowns()
         {
             try
             {
                 // بارگذاری Individuals
                 var individuals = await _individualService.GetAllAsync();
-                comboBoxIndividual.DataSource = individuals.Where(x => x.IsActive == true).ToList();
+                var activeIndividuals = individuals.Where(x => x.IsActive == true).ToList();
+
+                comboBoxIndividual.DataSource = activeIndividuals;
                 comboBoxIndividual.DisplayMember = "FullName";
                 comboBoxIndividual.ValueMember = "NationalCode";
                 comboBoxIndividual.SelectedIndex = -1;
@@ -108,7 +229,9 @@ namespace InventoryApp.Views.AppointmentForms
 
                 // بارگذاری Locations
                 var locations = await _locationService.GetAllAsync();
-                comboBoxLocation.DataSource = locations.Where(x => x.IsActive == true).ToList();
+                var activeLocations = locations.Where(x => x.IsActive == true).ToList();
+
+                comboBoxLocation.DataSource = activeLocations;
                 comboBoxLocation.DisplayMember = "LocationName";
                 comboBoxLocation.ValueMember = "LocationID";
                 comboBoxLocation.SelectedIndex = -1;
@@ -118,8 +241,7 @@ namespace InventoryApp.Views.AppointmentForms
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"خطا در بارگذاری اطلاعات: {ex.Message}", "خطا",
-                              MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ShowErrorMessage($"خطا در بارگذاری اطلاعات: {ex.Message}");
             }
         }
 
@@ -148,7 +270,8 @@ namespace InventoryApp.Views.AppointmentForms
             comboBoxMeetingType.Items.AddRange(new[] { "رسمی", "غیررسمی", "مشاوره", "گزارش", "هماهنگی" });
         }
 
-        private async System.Threading.Tasks.Task LoadData()
+        // بارگذاری داده‌ها از AppointmentSearchView
+        private async Task LoadData()
         {
             try
             {
@@ -157,13 +280,19 @@ namespace InventoryApp.Views.AppointmentForms
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"خطا در بارگذاری داده‌ها: {ex.Message}", "خطا",
-                              MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ShowErrorMessage($"خطا در بارگذاری داده‌ها: {ex.Message}");
             }
         }
 
+        #endregion
+
+        #region Form Management Methods
+
         private void ClearForm()
         {
+            isEditMode = false;
+            currentAppointmentId = 0;
+
             comboBoxAppointmentType.SelectedIndex = -1;
             comboBoxParticipantType.SelectedIndex = -1;
             comboBoxIndividual.SelectedIndex = -1;
@@ -188,7 +317,26 @@ namespace InventoryApp.Views.AppointmentForms
             checkBoxActualStartTime.Checked = false;
             checkBoxActualEndTime.Checked = false;
 
+            // تغییر عنوان دکمه‌ها
+            UpdateButtonTexts();
+
             textBoxSubject.Focus();
+        }
+
+        private void UpdateButtonTexts()
+        {
+            if (isEditMode)
+            {
+                buttonAdd.Text = "ذخیره تغییرات";
+                buttonUpdate.Enabled = false;
+                buttonDelete.Enabled = true;
+            }
+            else
+            {
+                buttonAdd.Text = "افزودن";
+                buttonUpdate.Enabled = false;
+                buttonDelete.Enabled = false;
+            }
         }
 
         private Appointment GetAppointmentFromForm()
@@ -221,10 +369,46 @@ namespace InventoryApp.Views.AppointmentForms
                 AccompanyingPersons = textBoxAccompanyingPersons.Text.Trim(),
                 Notes = textBoxNotes.Text.Trim(),
                 CreateDate = DateTime.Now,
-                CreatedBy = Environment.UserName ?? "محمدرضا غریبلو"
+                CreatedBy = Environment.UserName ?? "System"
             };
 
+            // اگر در حالت ویرایش هستیم، ID را تنظیم کن
+            if (isEditMode)
+            {
+                appointment.AppointmentID = currentAppointmentId;
+            }
+
             return appointment;
+        }
+
+        // تنظیم فرم از روی AppointmentSearchView و بازیابی Appointment اصلی
+        private async Task SetFormFromSearchView(AppointmentSearchView searchView)
+        {
+            if (searchView == null) return;
+
+            try
+            {
+                // بازیابی Appointment اصلی از دیتابیس
+                var appointment = await _appointmentService.GetByIdAsync(searchView.AppointmentID);
+                if (appointment == null)
+                {
+                    ShowErrorMessage("اطلاعات ملاقات یافت نشد.");
+                    return;
+                }
+
+                // تنظیم حالت ویرایش
+                isEditMode = true;
+                currentAppointmentId = appointment.AppointmentID;
+
+                // تنظیم فرم از روی Appointment اصلی
+                SetFormFromAppointment(appointment);
+
+                UpdateButtonTexts();
+            }
+            catch (Exception ex)
+            {
+                ShowErrorMessage($"خطا در بازیابی اطلاعات ملاقات: {ex.Message}");
+            }
         }
 
         private void SetFormFromAppointment(Appointment appointment)
@@ -233,15 +417,26 @@ namespace InventoryApp.Views.AppointmentForms
 
             comboBoxAppointmentType.SelectedItem = appointment.AppointmentType;
             comboBoxParticipantType.SelectedItem = appointment.ParticipantType;
-            comboBoxIndividual.SelectedValue = appointment.IndividualNationalCode;
-            comboBoxOrganization.SelectedValue = appointment.OrganizationID;
+
+            // تنظیم Individual یا Organization بر اساس نوع
+            if (appointment.ParticipantType == "individual")
+            {
+                comboBoxIndividual.SelectedValue = appointment.IndividualNationalCode;
+            }
+            else if (appointment.ParticipantType == "organization")
+            {
+                comboBoxOrganization.SelectedValue = appointment.OrganizationID;
+            }
+
             checkBoxIsGroupMeeting.Checked = appointment.IsGroupMeeting ?? false;
             numericUpDownGroupSize.Value = appointment.GroupSize ?? 1;
             textBoxGroupDescription.Text = appointment.GroupDescription ?? "";
             dateTimePickerAppointmentDate.Value = appointment.AppointmentDate;
             textBoxShamsiDate.Text = appointment.AppointmentDateShamsi ?? "";
             dateTimePickerStartTime.Value = appointment.ScheduledStartTime;
-            dateTimePickerEndTime.Value = appointment.ScheduledEndTime ?? DateTime.Now;
+            if (appointment.ScheduledEndTime.HasValue)
+                dateTimePickerEndTime.Value = appointment.ScheduledEndTime.Value;
+
             comboBoxLocation.SelectedValue = appointment.LocationID;
             textBoxSubject.Text = appointment.Subject ?? "";
             textBoxDescription.Text = appointment.Description ?? "";
@@ -251,6 +446,7 @@ namespace InventoryApp.Views.AppointmentForms
             textBoxAccompanyingPersons.Text = appointment.AccompanyingPersons ?? "";
             textBoxNotes.Text = appointment.Notes ?? "";
 
+            // تنظیم زمان‌های واقعی
             if (appointment.ActualStartTime.HasValue)
             {
                 checkBoxActualStartTime.Checked = true;
@@ -276,62 +472,94 @@ namespace InventoryApp.Views.AppointmentForms
         {
             if (string.IsNullOrWhiteSpace(textBoxSubject.Text))
             {
-                MessageBox.Show("موضوع ملاقات الزامی است.", "خطای اعتبارسنجی",
-                              MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                ShowWarningMessage("موضوع ملاقات الزامی است.");
                 textBoxSubject.Focus();
                 return false;
             }
 
             if (comboBoxAppointmentType.SelectedIndex == -1)
             {
-                MessageBox.Show("نوع ملاقات الزامی است.", "خطای اعتبارسنجی",
-                              MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                ShowWarningMessage("نوع ملاقات الزامی است.");
                 comboBoxAppointmentType.Focus();
                 return false;
             }
 
             if (comboBoxParticipantType.SelectedIndex == -1)
             {
-                MessageBox.Show("نوع مشارکت‌کننده الزامی است.", "خطای اعتبارسنجی",
-                              MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                ShowWarningMessage("نوع مشارکت‌کننده الزامی است.");
                 comboBoxParticipantType.Focus();
                 return false;
             }
 
             if (comboBoxParticipantType.SelectedItem?.ToString() == "individual" && comboBoxIndividual.SelectedIndex == -1)
             {
-                MessageBox.Show("انتخاب فرد الزامی است.", "خطای اعتبارسنجی",
-                              MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                ShowWarningMessage("انتخاب فرد الزامی است.");
                 comboBoxIndividual.Focus();
                 return false;
             }
 
             if (comboBoxParticipantType.SelectedItem?.ToString() == "organization" && comboBoxOrganization.SelectedIndex == -1)
             {
-                MessageBox.Show("انتخاب سازمان الزامی است.", "خطای اعتبارسنجی",
-                              MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                ShowWarningMessage("انتخاب سازمان الزامی است.");
                 comboBoxOrganization.Focus();
                 return false;
             }
 
             if (comboBoxLocation.SelectedIndex == -1)
             {
-                MessageBox.Show("انتخاب مکان الزامی است.", "خطای اعتبارسنجی",
-                              MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                ShowWarningMessage("انتخاب مکان الزامی است.");
                 comboBoxLocation.Focus();
                 return false;
             }
 
             if (dateTimePickerEndTime.Value <= dateTimePickerStartTime.Value)
             {
-                MessageBox.Show("زمان پایان باید بعد از زمان شروع باشد.", "خطای اعتبارسنجی",
-                              MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                ShowWarningMessage("زمان پایان باید بعد از زمان شروع باشد.");
                 dateTimePickerEndTime.Focus();
                 return false;
             }
 
+            // بررسی دسترسی بودن کد ملی در حالت ایجاد (نه ویرایش)
+            if (!isEditMode && comboBoxParticipantType.SelectedItem?.ToString() == "individual")
+            {
+                var selectedNationalCode = comboBoxIndividual.SelectedValue?.ToString();
+                if (!string.IsNullOrEmpty(selectedNationalCode))
+                {
+                    // اینجا می‌توانید چک کنید که کد ملی در دسترس باشد
+                    // مثلاً با چک کردن appointment های موجود در همان زمان
+                }
+            }
+
             return true;
         }
+
+        #endregion
+
+        #region Message Helper Methods
+
+        private void ShowErrorMessage(string message)
+        {
+            MessageBox.Show(message, "خطا", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+
+        private void ShowWarningMessage(string message)
+        {
+            MessageBox.Show(message, "هشدار", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+
+        private void ShowSuccessMessage(string message)
+        {
+            MessageBox.Show(message, "موفقیت", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private bool ShowConfirmMessage(string message)
+        {
+            return MessageBox.Show(message, "تایید", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
+        }
+
+        #endregion
+
+        #region Event Handlers
 
         private async void buttonAdd_Click(object sender, EventArgs e)
         {
@@ -340,94 +568,64 @@ namespace InventoryApp.Views.AppointmentForms
                 if (!ValidateForm()) return;
 
                 var appointment = GetAppointmentFromForm();
-                await _appointmentService.AddAsync(appointment);
 
-                MessageBox.Show("ملاقات با موفقیت اضافه شد.", "موفقیت",
-                              MessageBoxButtons.OK, MessageBoxIcon.Information);
+                if (isEditMode)
+                {
+                    // ویرایش موجود
+                    var originalAppointment = await _appointmentService.GetByIdAsync(currentAppointmentId);
+                    if (originalAppointment != null)
+                    {
+                        appointment.CreateDate = originalAppointment.CreateDate;
+                        appointment.CreatedBy = originalAppointment.CreatedBy;
+                        appointment.ModifyDate = DateTime.Now;
+                    }
+
+                    await _appointmentService.UpdateAsync(appointment);
+                    ShowSuccessMessage("ملاقات با موفقیت به‌روزرسانی شد.");
+                }
+                else
+                {
+                    // ایجاد جدید
+                    await _appointmentService.AddAsync(appointment);
+                    ShowSuccessMessage("ملاقات با موفقیت اضافه شد.");
+                }
 
                 ClearForm();
                 _ = LoadData();
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"خطا در اضافه کردن ملاقات: {ex.Message}", "خطا",
-                              MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ShowErrorMessage($"خطا در ذخیره ملاقات: {ex.Message}");
             }
         }
 
         private async void buttonUpdate_Click(object sender, EventArgs e)
         {
-            try
-            {
-                if (dataGridViewAppointments.CurrentRow?.DataBoundItem is AppointmentSearchView selectedView)
-                {
-                    if (!ValidateForm()) return;
-
-                    var originalAppointment = await _appointmentService.GetByIdAsync(selectedView.AppointmentID);
-                    if (originalAppointment == null)
-                    {
-                        MessageBox.Show("ملاقات مورد نظر یافت نشد.", "خطا",
-                                      MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        return;
-                    }
-
-                    var updatedAppointment = GetAppointmentFromForm();
-                    updatedAppointment.AppointmentID = originalAppointment.AppointmentID;
-                    updatedAppointment.CreateDate = originalAppointment.CreateDate;
-                    updatedAppointment.CreatedBy = originalAppointment.CreatedBy;
-                    updatedAppointment.ModifyDate = DateTime.Now;
-
-                    await _appointmentService.UpdateAsync(updatedAppointment);
-
-                    MessageBox.Show("ملاقات با موفقیت به‌روزرسانی شد.", "موفقیت",
-                                  MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                    ClearForm();
-                    _ = LoadData();
-                }
-                else
-                {
-                    MessageBox.Show("لطفاً ابتدا یک ملاقات را انتخاب کنید.", "هشدار",
-                                  MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"خطا در به‌روزرسانی ملاقات: {ex.Message}", "خطا",
-                              MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            // این دکمه در این پیاده‌سازی استفاده نمی‌شود زیرا Add/Update ترکیب شده‌اند
         }
 
         private async void buttonDelete_Click(object sender, EventArgs e)
         {
             try
             {
-                if (dataGridViewAppointments.CurrentRow?.DataBoundItem is AppointmentSearchView selectedView)
+                if (!isEditMode || currentAppointmentId == 0)
                 {
-                    var result = MessageBox.Show($"آیا از حذف ملاقات '{selectedView.موضوع}' اطمینان دارید؟",
-                                               "تایید حذف", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-
-                    if (result == DialogResult.Yes)
-                    {
-                        await _appointmentService.DeleteAsync(selectedView.AppointmentID);
-
-                        MessageBox.Show("ملاقات با موفقیت حذف شد.", "موفقیت",
-                                      MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                        ClearForm();
-                        _ = LoadData();
-                    }
+                    ShowWarningMessage("لطفاً ابتدا یک ملاقات را انتخاب کنید.");
+                    return;
                 }
-                else
+
+                if (ShowConfirmMessage($"آیا از حذف ملاقات '{textBoxSubject.Text}' اطمینان دارید؟"))
                 {
-                    MessageBox.Show("لطفاً ابتدا یک ملاقات را انتخاب کنید.", "هشدار",
-                                  MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    await _appointmentService.DeleteAsync(currentAppointmentId);
+                    ShowSuccessMessage("ملاقات با موفقیت حذف شد.");
+
+                    ClearForm();
+                    _ = LoadData();
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"خطا در حذف ملاقات: {ex.Message}", "خطا",
-                              MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ShowErrorMessage($"خطا در حذف ملاقات: {ex.Message}");
             }
         }
 
@@ -445,18 +643,44 @@ namespace InventoryApp.Views.AppointmentForms
 
                 var parameters = new[]
                 {
-                new SqlParameter("@SearchTerm", searchTerm)
-            };
+                    new SqlParameter("@SearchTerm", searchTerm)
+                };
 
-                var searchResults = await _appointmentService.ExecuteStoredProcedureAsync<AppointmentSearchView>(
+                var searchResults = await _appointmentService.ExecuteStoredProcedureAsync<SearchAppointmentsSp_Result>(
                     "SearchAppointmentsSp", parameters);
 
-                appointmentBindingSource.DataSource = searchResults.ToList();
+                // تبدیل نتایج SP به AppointmentSearchView
+                var viewResults = searchResults.Select(r => new AppointmentSearchView
+                {
+                    AppointmentID = r.AppointmentID,
+                    تاریخ_شمسی = r.تاریخ_شمسی,
+                    نوع_ملاقات = r.نوع_ملاقات,
+                    نام_طرف_ملاقات = r.نام_طرف_ملاقات,
+                    کد_ملی_شناسه = r.کد_ملی_شناسه,
+                    سمت_نماینده = r.سمت_نماینده,
+                    نوع_حضور = r.نوع_حضور,
+                    توضیح_گروه = r.توضیح_گروه,
+                    موضوع = r.موضوع,
+                    نوع_جلسه = r.نوع_جلسه,
+                    مکان = r.مکان,
+                    نوع_مکان = r.نوع_مکان,
+                    زمان_شروع = r.زمان_شروع,
+                    زمان_پایان = r.زمان_پایان,
+                    مدت_برنامه_ریزی__دقیقه_ = r.مدت_برنامه‌ریزی__دقیقه_,
+                    وضعیت = r.وضعیت,
+                    اولویت = r.اولویت,
+                    زمان_واقعی_شروع = r.زمان_واقعی_شروع,
+                    زمان_واقعی_پایان = r.زمان_واقعی_پایان,
+                    مدت_زمان_واقعی = r.مدت_زمان_واقعی,
+                    تاریخ_ثبت = r.تاریخ_ثبت,
+                    یادداشت_ها = r.یادداشت‌ها
+                }).ToList();
+
+                appointmentBindingSource.DataSource = viewResults;
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"خطا در جستجو: {ex.Message}", "خطا",
-                              MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ShowErrorMessage($"خطا در جستجو: {ex.Message}");
             }
         }
 
@@ -469,6 +693,7 @@ namespace InventoryApp.Views.AppointmentForms
         {
             _ = LoadData();
             textBoxSearch.Clear();
+            ClearForm();
         }
 
         private async void dataGridViewAppointments_SelectionChanged(object sender, EventArgs e)
@@ -477,13 +702,13 @@ namespace InventoryApp.Views.AppointmentForms
             {
                 if (dataGridViewAppointments.CurrentRow?.DataBoundItem is AppointmentSearchView selectedView)
                 {
-                    var appointment = await _appointmentService.GetByIdAsync(selectedView.AppointmentID);
-                    SetFormFromAppointment(appointment);
+                    await SetFormFromSearchView(selectedView);
                 }
             }
-            catch
+            catch (Exception ex)
             {
-                // لاگ کن در صورت نیاز
+                // لاگ کردن خطا در صورت نیاز
+                System.Diagnostics.Debug.WriteLine($"Error in selection changed: {ex.Message}");
             }
         }
 
@@ -555,20 +780,245 @@ namespace InventoryApp.Views.AppointmentForms
 
         private void labelAccompanying_Click(object sender, EventArgs e)
         {
-
+            // Empty event handler
         }
 
         private void comboBoxMeetingType_SelectedIndexChanged(object sender, EventArgs e)
         {
-
+            // Empty event handler
         }
 
         private void comboBoxPriority_SelectedIndexChanged(object sender, EventArgs e)
         {
-
+            // Empty event handler
         }
 
         private void labelPriority_Click(object sender, EventArgs e)
+        {
+            // Empty event handler
+        }
+
+        #endregion
+
+        #region Additional Helper Methods
+
+        // متد برای بررسی تداخل زمانی ملاقات‌ها (اختیاری)
+        private async Task<bool> CheckTimeConflict()
+        {
+            try
+            {
+                if (comboBoxParticipantType.SelectedItem?.ToString() == "individual")
+                {
+                    var nationalCode = comboBoxIndividual.SelectedValue?.ToString();
+                    if (!string.IsNullOrEmpty(nationalCode))
+                    {
+                        var startTime = dateTimePickerAppointmentDate.Value.Date.Add(dateTimePickerStartTime.Value.TimeOfDay);
+                        var endTime = dateTimePickerAppointmentDate.Value.Date.Add(dateTimePickerEndTime.Value.TimeOfDay);
+
+                        // جستجوی ملاقات‌های همپوشان
+                        var existingAppointments = await _appointmentService.FindAsync(a =>
+                            a.IndividualNationalCode == nationalCode &&
+                            a.AppointmentDate.Date == dateTimePickerAppointmentDate.Value.Date &&
+                            ((a.ScheduledStartTime < endTime && a.ScheduledEndTime > startTime)) &&
+                            (isEditMode ? a.AppointmentID != currentAppointmentId : true)
+                        );
+
+                        if (existingAppointments.Any())
+                        {
+                            ShowWarningMessage("این فرد در زمان انتخابی ملاقات دیگری دارد.");
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        // متد برای بررسی ظرفیت مکان (اختیاری)
+        private async Task<bool> CheckLocationCapacity()
+        {
+            try
+            {
+                if (checkBoxIsGroupMeeting.Checked && comboBoxLocation.SelectedValue != null)
+                {
+                    var locationId = (int)comboBoxLocation.SelectedValue;
+                    var groupSize = (int)numericUpDownGroupSize.Value;
+
+                    // اینجا می‌توانید ظرفیت مکان را از دیتابیس بگیرید و بررسی کنید
+                    // var location = await _locationService.GetByIdAsync(locationId);
+                    // if (location != null && location.Capacity < groupSize)
+                    // {
+                    //     ShowWarningMessage($"ظرفیت مکان انتخابی ({location.Capacity} نفر) کمتر از تعداد شرکت‌کنندگان ({groupSize} نفر) است.");
+                    //     return true;
+                    // }
+                }
+                return false;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        // متد برای تنظیم حالت فرم بر اساس وضعیت ملاقات
+        private void SetFormStateBasedOnStatus()
+        {
+            var status = comboBoxStatus.SelectedItem?.ToString();
+
+            // اگر ملاقات انجام شده، زمان‌های واقعی را فعال کن
+            if (status == "انجام شده")
+            {
+                checkBoxActualStartTime.Enabled = true;
+                checkBoxActualEndTime.Enabled = true;
+
+                if (!checkBoxActualStartTime.Checked)
+                {
+                    checkBoxActualStartTime.Checked = true;
+                    dateTimePickerActualStartTime.Value = dateTimePickerStartTime.Value;
+                }
+
+                if (!checkBoxActualEndTime.Checked)
+                {
+                    checkBoxActualEndTime.Checked = true;
+                    dateTimePickerActualEndTime.Value = dateTimePickerEndTime.Value;
+                }
+            }
+            else if (status == "لغو شده")
+            {
+                // در صورت لغو، زمان‌های واقعی را غیرفعال کن
+                checkBoxActualStartTime.Checked = false;
+                checkBoxActualEndTime.Checked = false;
+                checkBoxActualStartTime.Enabled = false;
+                checkBoxActualEndTime.Enabled = false;
+            }
+        }
+
+        // متد برای محاسبه مدت زمان ملاقات
+        private void CalculateAppointmentDuration()
+        {
+            try
+            {
+                var duration = dateTimePickerEndTime.Value - dateTimePickerStartTime.Value;
+                if (duration.TotalMinutes > 0)
+                {
+                    // می‌توانید مدت زمان را در یک Label نمایش دهید
+                    // labelDuration.Text = $"مدت: {(int)duration.TotalMinutes} دقیقه";
+                }
+            }
+            catch
+            {
+                // Handle error
+            }
+        }
+
+        #endregion
+
+        #region Override Methods
+
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+
+            // تنظیمات اضافی بعد از بارگذاری فرم
+            this.Text = "مدیریت ملاقات‌ها - " + Application.ProductName;
+
+            // تنظیم TabIndex برای کنترل‌ها
+            SetTabIndexes();
+        }
+
+        private void SetTabIndexes()
+        {
+            int tabIndex = 0;
+
+            // Search controls
+            textBoxSearch.TabIndex = tabIndex++;
+            buttonSearch.TabIndex = tabIndex++;
+            buttonRefresh.TabIndex = tabIndex++;
+
+            // Basic info controls
+            comboBoxAppointmentType.TabIndex = tabIndex++;
+            comboBoxParticipantType.TabIndex = tabIndex++;
+            comboBoxIndividual.TabIndex = tabIndex++;
+            comboBoxOrganization.TabIndex = tabIndex++;
+            checkBoxIsGroupMeeting.TabIndex = tabIndex++;
+            numericUpDownGroupSize.TabIndex = tabIndex++;
+            textBoxGroupDescription.TabIndex = tabIndex++;
+
+            // DateTime controls
+            dateTimePickerAppointmentDate.TabIndex = tabIndex++;
+            dateTimePickerStartTime.TabIndex = tabIndex++;
+            dateTimePickerEndTime.TabIndex = tabIndex++;
+            checkBoxActualStartTime.TabIndex = tabIndex++;
+            dateTimePickerActualStartTime.TabIndex = tabIndex++;
+            checkBoxActualEndTime.TabIndex = tabIndex++;
+            dateTimePickerActualEndTime.TabIndex = tabIndex++;
+
+            // Details controls
+            comboBoxLocation.TabIndex = tabIndex++;
+            textBoxSubject.TabIndex = tabIndex++;
+            textBoxAccompanyingPersons.TabIndex = tabIndex++;
+            comboBoxStatus.TabIndex = tabIndex++;
+            comboBoxPriority.TabIndex = tabIndex++;
+            comboBoxMeetingType.TabIndex = tabIndex++;
+            textBoxDescription.TabIndex = tabIndex++;
+            textBoxNotes.TabIndex = tabIndex++;
+
+            // Action buttons
+            buttonAdd.TabIndex = tabIndex++;
+            buttonUpdate.TabIndex = tabIndex++;
+            buttonDelete.TabIndex = tabIndex++;
+            buttonClear.TabIndex = tabIndex++;
+        }
+
+        protected override void OnResize(EventArgs e)
+        {
+            base.OnResize(e);
+
+            // تنظیمات اضافی هنگام تغییر اندازه فرم
+            AdjustControlSizes();
+        }
+
+        private void AdjustControlSizes()
+        {
+            // تنظیم اندازه کنترل‌ها بر اساس اندازه فرم
+            if (this.Width < 1400)
+            {
+                // در صفحات کوچک، DateTime GroupBox را به پایین منتقل کن
+                groupBoxDateTime.Location = new Point(groupBoxBasicInfo.Location.X,
+                    groupBoxBasicInfo.Location.Y + groupBoxBasicInfo.Height + 10);
+
+                groupBoxDetails.Location = new Point(groupBoxDetails.Location.X,
+                    groupBoxDateTime.Location.Y + groupBoxDateTime.Height + 10);
+
+                groupBoxData.Location = new Point(groupBoxData.Location.X,
+                    groupBoxDetails.Location.Y + groupBoxDetails.Height + 10);
+            }
+            else
+            {
+                // در صفحات بزرگ، layout اصلی را حفظ کن
+                groupBoxDateTime.Location = new Point(708, 78);
+                groupBoxDetails.Location = new Point(12, 244);
+                groupBoxData.Location = new Point(12, 433);
+            }
+        }
+
+        #endregion
+
+        private void textBoxGroupDescription_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void groupBoxData_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void groupBoxBasicInfo_Enter(object sender, EventArgs e)
         {
 
         }

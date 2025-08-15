@@ -76,9 +76,9 @@ namespace InventoryApp.Views.IndividualForms
             this.btnSave = new System.Windows.Forms.Button();
             this.btnCancel = new System.Windows.Forms.Button();
             this.btnRefresh = new System.Windows.Forms.Button();
-            this.lblSearch = new System.Windows.Forms.Label();
-            this.txtSearch = new System.Windows.Forms.TextBox();
             this.btnSearch = new System.Windows.Forms.Button();
+            this.txtSearch = new System.Windows.Forms.TextBox();
+            this.lblSearch = new System.Windows.Forms.Label();
             this.centerPanel = new System.Windows.Forms.Panel();
             this.dgvIndividuals = new System.Windows.Forms.DataGridView();
             this.bottomPanel = new System.Windows.Forms.Panel();
@@ -101,12 +101,12 @@ namespace InventoryApp.Views.IndividualForms
             this.lblNotes = new System.Windows.Forms.Label();
             this.txtNotes = new System.Windows.Forms.TextBox();
             this.lblCreateDateLabel = new System.Windows.Forms.Label();
+            this.lblCreateDate = new System.Windows.Forms.Label();
             this.lblLastVisitDateLabel = new System.Windows.Forms.Label();
             this.dtpLastVisitDate = new System.Windows.Forms.DateTimePicker();
             this.lblVisitCountLabel = new System.Windows.Forms.Label();
             this.numVisitCount = new System.Windows.Forms.NumericUpDown();
             this.chkIsActive = new System.Windows.Forms.CheckBox();
-            this.lblCreateDate = new System.Windows.Forms.Label();
             this.topPanel.SuspendLayout();
             this.topFlowPanel.SuspendLayout();
             this.centerPanel.SuspendLayout();
@@ -228,24 +228,6 @@ namespace InventoryApp.Views.IndividualForms
             this.btnRefresh.UseVisualStyleBackColor = false;
             this.btnRefresh.Click += new System.EventHandler(this.BtnRefresh_Click);
             // 
-            // lblSearch
-            // 
-            this.lblSearch.AutoSize = true;
-            this.lblSearch.Location = new System.Drawing.Point(823, 17);
-            this.lblSearch.Margin = new System.Windows.Forms.Padding(20, 7, 5, 0);
-            this.lblSearch.Name = "lblSearch";
-            this.lblSearch.Size = new System.Drawing.Size(49, 14);
-            this.lblSearch.TabIndex = 6;
-            this.lblSearch.Text = "جستجو:";
-            // 
-            // txtSearch
-            // 
-            this.txtSearch.Location = new System.Drawing.Point(615, 13);
-            this.txtSearch.Name = "txtSearch";
-            this.txtSearch.Size = new System.Drawing.Size(200, 22);
-            this.txtSearch.TabIndex = 7;
-            this.txtSearch.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.TxtSearch_KeyPress);
-            // 
             // btnSearch
             // 
             this.btnSearch.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(52)))), ((int)(((byte)(73)))), ((int)(((byte)(94)))));
@@ -258,6 +240,24 @@ namespace InventoryApp.Views.IndividualForms
             this.btnSearch.Text = "جستجو";
             this.btnSearch.UseVisualStyleBackColor = false;
             this.btnSearch.Click += new System.EventHandler(this.BtnSearch_Click);
+            // 
+            // txtSearch
+            // 
+            this.txtSearch.Location = new System.Drawing.Point(615, 13);
+            this.txtSearch.Name = "txtSearch";
+            this.txtSearch.Size = new System.Drawing.Size(200, 22);
+            this.txtSearch.TabIndex = 7;
+            this.txtSearch.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.TxtSearch_KeyPress);
+            // 
+            // lblSearch
+            // 
+            this.lblSearch.AutoSize = true;
+            this.lblSearch.Location = new System.Drawing.Point(823, 17);
+            this.lblSearch.Margin = new System.Windows.Forms.Padding(20, 7, 5, 0);
+            this.lblSearch.Name = "lblSearch";
+            this.lblSearch.Size = new System.Drawing.Size(49, 14);
+            this.lblSearch.TabIndex = 6;
+            this.lblSearch.Text = "جستجو:";
             // 
             // centerPanel
             // 
@@ -420,7 +420,7 @@ namespace InventoryApp.Views.IndividualForms
             // txtPosition
             // 
             this.txtPosition.Enabled = false;
-            this.txtPosition.Location = new System.Drawing.Point(80, 22);
+            this.txtPosition.Location = new System.Drawing.Point(94, 21);
             this.txtPosition.MaxLength = 50;
             this.txtPosition.Name = "txtPosition";
             this.txtPosition.Size = new System.Drawing.Size(150, 22);
@@ -491,6 +491,16 @@ namespace InventoryApp.Views.IndividualForms
             this.lblCreateDateLabel.TabIndex = 2;
             this.lblCreateDateLabel.Text = "تاریخ ایجاد:";
             // 
+            // lblCreateDate
+            // 
+            this.lblCreateDate.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.lblCreateDate.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lblCreateDate.Location = new System.Drawing.Point(347, 120);
+            this.lblCreateDate.Name = "lblCreateDate";
+            this.lblCreateDate.Size = new System.Drawing.Size(150, 23);
+            this.lblCreateDate.TabIndex = 3;
+            this.lblCreateDate.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
             // lblLastVisitDateLabel
             // 
             this.lblLastVisitDateLabel.AutoSize = true;
@@ -545,16 +555,6 @@ namespace InventoryApp.Views.IndividualForms
             this.chkIsActive.TabIndex = 8;
             this.chkIsActive.Text = "فعال";
             this.chkIsActive.UseVisualStyleBackColor = true;
-            // 
-            // lblCreateDate
-            // 
-            this.lblCreateDate.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.lblCreateDate.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lblCreateDate.Location = new System.Drawing.Point(347, 120);
-            this.lblCreateDate.Name = "lblCreateDate";
-            this.lblCreateDate.Size = new System.Drawing.Size(150, 23);
-            this.lblCreateDate.TabIndex = 3;
-            this.lblCreateDate.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // IndividualsForm
             // 
