@@ -1,0 +1,1643 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="AppointmentModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Account">
+          <Key>
+            <PropertyRef Name="Uid" />
+          </Key>
+          <Property Name="Uid" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Username" Type="varchar" MaxLength="50" />
+          <Property Name="Password" Type="varchar" MaxLength="50" />
+          <Property Name="Email" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Appointments">
+          <Key>
+            <PropertyRef Name="AppointmentID" />
+          </Key>
+          <Property Name="AppointmentID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AppointmentType" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="ParticipantType" Type="nvarchar" MaxLength="15" Nullable="false" />
+          <Property Name="IndividualNationalCode" Type="nvarchar" MaxLength="10" />
+          <Property Name="OrganizationID" Type="int" />
+          <Property Name="IsGroupMeeting" Type="bit" />
+          <Property Name="GroupSize" Type="int" />
+          <Property Name="GroupDescription" Type="nvarchar" MaxLength="200" />
+          <Property Name="AppointmentDate" Type="date" Nullable="false" />
+          <Property Name="AppointmentDateShamsi" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="ScheduledStartTime" Type="datetime" Nullable="false" />
+          <Property Name="ScheduledEndTime" Type="datetime" />
+          <Property Name="ActualStartTime" Type="datetime" />
+          <Property Name="ActualEndTime" Type="datetime" />
+          <Property Name="LocationID" Type="int" Nullable="false" />
+          <Property Name="Subject" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="Description" Type="nvarchar(max)" />
+          <Property Name="MeetingType" Type="nvarchar" MaxLength="20" />
+          <Property Name="AppointmentStatus" Type="nvarchar" MaxLength="20" />
+          <Property Name="Priority" Type="nvarchar" MaxLength="10" />
+          <Property Name="AccompanyingPersons" Type="nvarchar" MaxLength="200" />
+          <Property Name="Notes" Type="nvarchar(max)" />
+          <Property Name="CreateDate" Type="datetime" />
+          <Property Name="ModifyDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="ReminderSent" Type="bit" />
+        </EntityType>
+        <EntityType Name="Individuals">
+          <Key>
+            <PropertyRef Name="NationalCode" />
+          </Key>
+          <Property Name="NationalCode" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="FullName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="OrganizationDept" Type="nvarchar" MaxLength="100" />
+          <Property Name="PhoneNumber" Type="nvarchar" MaxLength="15" />
+          <Property Name="Position" Type="nvarchar" MaxLength="50" />
+          <Property Name="PersonnelCode" Type="nvarchar" MaxLength="20" />
+          <Property Name="Notes" Type="nvarchar(max)" />
+          <Property Name="CreateDate" Type="datetime" />
+          <Property Name="LastVisitDate" Type="datetime" />
+          <Property Name="VisitCount" Type="int" />
+          <Property Name="IsActive" Type="bit" />
+        </EntityType>
+        <EntityType Name="Locations">
+          <Key>
+            <PropertyRef Name="LocationID" />
+          </Key>
+          <Property Name="LocationID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LocationName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="LocationType" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Address" Type="nvarchar" MaxLength="200" />
+          <Property Name="ContactInfo" Type="nvarchar" MaxLength="100" />
+          <Property Name="Capacity" Type="int" />
+          <Property Name="HasProjector" Type="bit" />
+          <Property Name="HasScreen" Type="bit" />
+          <Property Name="HasMicrophone" Type="bit" />
+          <Property Name="TravelTimeMinutes" Type="int" />
+          <Property Name="IsActive" Type="bit" />
+          <Property Name="ParentOrganizationID" Type="int" />
+        </EntityType>
+        <EntityType Name="Organizations">
+          <Key>
+            <PropertyRef Name="OrganizationID" />
+          </Key>
+          <Property Name="OrganizationID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OrganizationName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="OrganizationType" Type="nvarchar" MaxLength="30" />
+          <Property Name="Address" Type="nvarchar" MaxLength="200" />
+          <Property Name="PhoneNumber" Type="nvarchar" MaxLength="15" />
+          <Property Name="ContactPerson" Type="nvarchar" MaxLength="100" />
+          <Property Name="ContactPersonPhone" Type="nvarchar" MaxLength="15" />
+          <Property Name="Website" Type="nvarchar" MaxLength="100" />
+          <Property Name="Notes" Type="nvarchar(max)" />
+          <Property Name="CreateDate" Type="datetime" />
+          <Property Name="LastMeetingDate" Type="datetime" />
+          <Property Name="MeetingCount" Type="int" />
+          <Property Name="IsActive" Type="bit" />
+        </EntityType>
+        <EntityType Name="SystemSettings">
+          <Key>
+            <PropertyRef Name="SettingID" />
+          </Key>
+          <Property Name="SettingID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SettingName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="SettingValue" Type="nvarchar" MaxLength="255" />
+          <Property Name="SettingDescription" Type="nvarchar" MaxLength="255" />
+          <Property Name="Category" Type="nvarchar" MaxLength="30" />
+          <Property Name="LastModified" Type="datetime" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'D:\STS_MANAGEMENT\INVENTORY\DATABASE1.MDF.dbo.AlertsView' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="AlertsView">
+          <Key>
+            <PropertyRef Name="AlertType" />
+            <PropertyRef Name="AppointmentID" />
+            <PropertyRef Name="AppointmentDateShamsi" />
+            <PropertyRef Name="LocationName" />
+            <PropertyRef Name="AlertIcon" />
+          </Key>
+          <Property Name="AlertType" Type="nvarchar" MaxLength="16" Nullable="false" />
+          <Property Name="AppointmentID" Type="int" Nullable="false" />
+          <Property Name="ParticipantName" Type="nvarchar" MaxLength="100" />
+          <Property Name="AppointmentDateShamsi" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="ScheduledTime" Type="nvarchar" MaxLength="4000" />
+          <Property Name="Subject" Type="nvarchar" MaxLength="279" />
+          <Property Name="Priority" Type="nvarchar" MaxLength="10" />
+          <Property Name="MinutesLate" Type="int" />
+          <Property Name="LocationName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="AlertIcon" Type="nvarchar" MaxLength="2" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'D:\STS_MANAGEMENT\INVENTORY\DATABASE1.MDF.dbo.AppointmentSearchView' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="AppointmentSearchView">
+          <Key>
+            <PropertyRef Name="AppointmentID" />
+            <PropertyRef Name="تاریخ شمسی" />
+            <PropertyRef Name="نوع ملاقات" />
+            <PropertyRef Name="موضوع" />
+            <PropertyRef Name="مکان" />
+            <PropertyRef Name="نوع مکان" />
+          </Key>
+          <Property Name="AppointmentID" Type="int" Nullable="false" />
+          <Property Name="تاریخ شمسی" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="نوع ملاقات" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="نام طرف ملاقات" Type="nvarchar" MaxLength="100" />
+          <Property Name="کد ملی/شناسه" Type="nvarchar" MaxLength="10" />
+          <Property Name="سمت/نماینده" Type="nvarchar" MaxLength="100" />
+          <Property Name="نوع حضور" Type="nvarchar" MaxLength="42" />
+          <Property Name="توضیح گروه" Type="nvarchar" MaxLength="200" />
+          <Property Name="موضوع" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="نوع جلسه" Type="nvarchar" MaxLength="20" />
+          <Property Name="مکان" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="نوع مکان" Type="nvarchar" MaxLength="5" Nullable="false" />
+          <Property Name="زمان شروع" Type="nvarchar" MaxLength="4000" />
+          <Property Name="زمان پایان" Type="nvarchar" MaxLength="4000" />
+          <Property Name="مدت برنامه‌ریزی (دقیقه)" Type="int" />
+          <Property Name="وضعیت" Type="nvarchar" MaxLength="20" />
+          <Property Name="اولویت" Type="nvarchar" MaxLength="10" />
+          <Property Name="زمان واقعی شروع" Type="nvarchar" MaxLength="4000" />
+          <Property Name="زمان واقعی پایان" Type="nvarchar" MaxLength="4000" />
+          <Property Name="مدت زمان واقعی" Type="nvarchar" MaxLength="36" />
+          <Property Name="تاریخ ثبت" Type="datetime" />
+          <Property Name="یادداشت‌ها" Type="nvarchar(max)" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'D:\STS_MANAGEMENT\INVENTORY\DATABASE1.MDF.dbo.ExternalMeetingsView' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="ExternalMeetingsView">
+          <Key>
+            <PropertyRef Name="AppointmentID" />
+            <PropertyRef Name="AppointmentDateShamsi" />
+            <PropertyRef Name="Subject" />
+            <PropertyRef Name="LocationName" />
+          </Key>
+          <Property Name="AppointmentID" Type="int" Nullable="false" />
+          <Property Name="AppointmentDateShamsi" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="ParticipantName" Type="nvarchar" MaxLength="100" />
+          <Property Name="MeetingSize" Type="nvarchar" MaxLength="42" />
+          <Property Name="Subject" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="LocationName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Address" Type="nvarchar" MaxLength="200" />
+          <Property Name="TravelTimeMinutes" Type="int" />
+          <Property Name="StartTime" Type="nvarchar" MaxLength="4000" />
+          <Property Name="EndTime" Type="nvarchar" MaxLength="4000" />
+          <Property Name="Duration" Type="int" />
+          <Property Name="DepartureTime" Type="nvarchar" MaxLength="4000" />
+          <Property Name="ReturnTime" Type="nvarchar" MaxLength="4000" />
+          <Property Name="TotalTravelMinutes" Type="int" />
+          <Property Name="AccompanyingPersons" Type="nvarchar" MaxLength="200" />
+          <Property Name="AppointmentStatus" Type="nvarchar" MaxLength="20" />
+          <Property Name="Priority" Type="nvarchar" MaxLength="10" />
+          <Property Name="Notes" Type="nvarchar(max)" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'D:\STS_MANAGEMENT\INVENTORY\DATABASE1.MDF.dbo.LocationUsageAnalysisView' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="LocationUsageAnalysisView">
+          <Key>
+            <PropertyRef Name="LocationName" />
+            <PropertyRef Name="LocationType" />
+          </Key>
+          <Property Name="LocationName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="LocationType" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Capacity" Type="int" />
+          <Property Name="TravelTimeMinutes" Type="int" />
+          <Property Name="TotalUsage" Type="int" />
+          <Property Name="TotalPeople" Type="int" />
+          <Property Name="UsagePercent" Type="float" />
+          <Property Name="OverCapacityMeetings" Type="int" />
+          <Property Name="TotalMinutes" Type="int" />
+          <Property Name="TotalHours" Type="float" />
+          <Property Name="LastUsedDate" Type="date" />
+          <Property Name="AvgGroupSize" Type="float" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'D:\STS_MANAGEMENT\INVENTORY\DATABASE1.MDF.dbo.MonthlyCompleteStatsView' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="MonthlyCompleteStatsView">
+          <Property Name="PersianMonth" Type="nvarchar" MaxLength="7" />
+          <Property Name="TotalAppointments" Type="int" />
+          <Property Name="UniqueParticipants" Type="int" />
+          <Property Name="TotalPeople" Type="int" />
+          <Property Name="IncomingMeetings" Type="int" />
+          <Property Name="OutgoingMeetings" Type="int" />
+          <Property Name="GroupMeetings" Type="int" />
+          <Property Name="IndividualMeetings" Type="int" />
+          <Property Name="OrganizationMeetings" Type="int" />
+          <Property Name="UrgentMeetings" Type="int" />
+          <Property Name="CompletedMeetings" Type="int" />
+          <Property Name="TotalMinutes" Type="int" />
+          <Property Name="TotalHours" Type="float" />
+          <Property Name="AvgDurationMinutes" Type="float" />
+          <Property Name="CompletionRate" Type="float" />
+          <Property Name="ExternalMeetings" Type="int" />
+        </EntityType>-->
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'D:\STS_MANAGEMENT\INVENTORY\DATABASE1.MDF.dbo.ParticipantsDropdownView' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="ParticipantsDropdownView">
+          <Key>
+            <PropertyRef Name="ParticipantType" />
+            <PropertyRef Name="ParticipantName" />
+            <PropertyRef Name="TypeIcon" />
+          </Key>
+          <Property Name="ParticipantType" Type="varchar" MaxLength="7" Nullable="false" />
+          <Property Name="ParticipantID" Type="nvarchar" MaxLength="10" />
+          <Property Name="DisplayName" Type="nvarchar" MaxLength="256" />
+          <Property Name="ParticipantName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="MeetingCount" Type="int" />
+          <Property Name="LastMeetingDate" Type="datetime" />
+          <Property Name="TypeIcon" Type="nvarchar" MaxLength="2" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'D:\STS_MANAGEMENT\INVENTORY\DATABASE1.MDF.dbo.SystemPerformanceReportView' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="SystemPerformanceReportView">
+          <Key>
+            <PropertyRef Name="Category" />
+          </Key>
+          <Property Name="Category" Type="nvarchar" MaxLength="16" Nullable="false" />
+          <Property Name="TotalRecords" Type="int" />
+          <Property Name="Last30Days" Type="int" />
+          <Property Name="Last7Days" Type="int" />
+          <Property Name="Today" Type="int" />
+          <Property Name="CompletedMeetings" Type="int" />
+          <Property Name="CancelledMeetings" Type="int" />
+          <Property Name="CompletionRate" Type="float" />
+          <Property Name="TotalActualMinutes" Type="int" />
+          <Property Name="TotalActualHours" Type="float" />
+          <Property Name="TotalDelayMinutes" Type="int" />
+          <Property Name="AvgDelayMinutes" Type="float" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'D:\STS_MANAGEMENT\INVENTORY\DATABASE1.MDF.dbo.SystemStatsView' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="SystemStatsView">
+          <Key>
+            <PropertyRef Name="Period" />
+          </Key>
+          <Property Name="Period" Type="nvarchar" MaxLength="8" Nullable="false" />
+          <Property Name="TotalMeetings" Type="int" />
+          <Property Name="IncomingMeetings" Type="int" />
+          <Property Name="OutgoingMeetings" Type="int" />
+          <Property Name="IndividualMeetings" Type="int" />
+          <Property Name="OrganizationMeetings" Type="int" />
+          <Property Name="GroupMeetings" Type="int" />
+          <Property Name="TotalPeople" Type="int" />
+          <Property Name="UrgentMeetings" Type="int" />
+          <Property Name="CompletedMeetings" Type="int" />
+          <Property Name="ExternalMeetings" Type="int" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'D:\STS_MANAGEMENT\INVENTORY\DATABASE1.MDF.dbo.TodayAppointmentsView' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="TodayAppointmentsView">
+          <Key>
+            <PropertyRef Name="AppointmentID" />
+            <PropertyRef Name="AppointmentType" />
+            <PropertyRef Name="AppointmentTypeText" />
+            <PropertyRef Name="ParticipantIcon" />
+            <PropertyRef Name="Subject" />
+            <PropertyRef Name="LocationName" />
+            <PropertyRef Name="LocationType" />
+            <PropertyRef Name="PriorityIcon" />
+            <PropertyRef Name="CapacityStatus" />
+            <PropertyRef Name="LateStatus" />
+          </Key>
+          <Property Name="AppointmentID" Type="int" Nullable="false" />
+          <Property Name="AppointmentType" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="AppointmentTypeText" Type="nvarchar" MaxLength="15" Nullable="false" />
+          <Property Name="ParticipantName" Type="nvarchar" MaxLength="100" />
+          <Property Name="ParticipantID" Type="nvarchar" MaxLength="10" />
+          <Property Name="ParticipantRole" Type="nvarchar" MaxLength="100" />
+          <Property Name="ParticipantIcon" Type="nvarchar" MaxLength="2" Nullable="false" />
+          <Property Name="GroupInfo" Type="nvarchar" MaxLength="37" />
+          <Property Name="GroupDescription" Type="nvarchar" MaxLength="200" />
+          <Property Name="Subject" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="MeetingType" Type="nvarchar" MaxLength="20" />
+          <Property Name="LocationName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="LocationType" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Capacity" Type="int" />
+          <Property Name="TravelTimeMinutes" Type="int" />
+          <Property Name="StartTime" Type="nvarchar" MaxLength="4000" />
+          <Property Name="EndTime" Type="nvarchar" MaxLength="4000" />
+          <Property Name="ScheduledDuration" Type="int" />
+          <Property Name="AppointmentStatus" Type="nvarchar" MaxLength="20" />
+          <Property Name="Priority" Type="nvarchar" MaxLength="10" />
+          <Property Name="PriorityIcon" Type="nvarchar" MaxLength="2" Nullable="false" />
+          <Property Name="ActualStart" Type="nvarchar" MaxLength="4000" />
+          <Property Name="ActualEnd" Type="nvarchar" MaxLength="4000" />
+          <Property Name="ActualDuration" Type="int" />
+          <Property Name="CapacityStatus" Type="nvarchar" MaxLength="14" Nullable="false" />
+          <Property Name="LateStatus" Type="nvarchar" MaxLength="13" Nullable="false" />
+          <Property Name="AccompanyingPersons" Type="nvarchar" MaxLength="200" />
+          <Property Name="Notes" Type="nvarchar(max)" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'D:\STS_MANAGEMENT\INVENTORY\DATABASE1.MDF.dbo.TopIndividualsView' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="TopIndividualsView">
+          <Key>
+            <PropertyRef Name="NationalCode" />
+            <PropertyRef Name="FullName" />
+          </Key>
+          <Property Name="NationalCode" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="FullName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Position" Type="nvarchar" MaxLength="50" />
+          <Property Name="OrganizationDept" Type="nvarchar" MaxLength="100" />
+          <Property Name="TotalMeetings" Type="int" />
+          <Property Name="GroupMeetings" Type="int" />
+          <Property Name="IndividualMeetings" Type="int" />
+          <Property Name="TotalMinutes" Type="int" />
+          <Property Name="TotalHours" Type="float" />
+          <Property Name="AvgDurationMinutes" Type="float" />
+          <Property Name="LastMeetingDate" Type="date" />
+          <Property Name="LastMeetingShamsi" Type="nvarchar" MaxLength="10" />
+          <Property Name="FirstMeetingDate" Type="date" />
+          <Property Name="UrgentMeetings" Type="int" />
+          <Property Name="ShowUpRate" Type="float" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'D:\STS_MANAGEMENT\INVENTORY\DATABASE1.MDF.dbo.TopOrganizationsView' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="TopOrganizationsView">
+          <Key>
+            <PropertyRef Name="OrganizationName" />
+          </Key>
+          <Property Name="OrganizationName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="OrganizationType" Type="nvarchar" MaxLength="30" />
+          <Property Name="ContactPerson" Type="nvarchar" MaxLength="100" />
+          <Property Name="ContactPersonPhone" Type="nvarchar" MaxLength="15" />
+          <Property Name="TotalMeetings" Type="int" />
+          <Property Name="GroupMeetings" Type="int" />
+          <Property Name="TotalGroupParticipants" Type="int" />
+          <Property Name="TheyVisitedUs" Type="int" />
+          <Property Name="WeVisitedThem" Type="int" />
+          <Property Name="LastMeetingDate" Type="date" />
+          <Property Name="LastMeetingShamsi" Type="nvarchar" MaxLength="10" />
+          <Property Name="CompletionRate" Type="float" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'D:\STS_MANAGEMENT\INVENTORY\DATABASE1.MDF.dbo.WeeklyDetailedStatsView' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="WeeklyDetailedStatsView">
+          <Key>
+            <PropertyRef Name="AppointmentDateShamsi" />
+            <PropertyRef Name="AppointmentDate" />
+          </Key>
+          <Property Name="AppointmentDateShamsi" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="AppointmentDate" Type="date" Nullable="false" />
+          <Property Name="TotalAppointments" Type="int" />
+          <Property Name="TotalPeople" Type="int" />
+          <Property Name="IncomingMeetings" Type="int" />
+          <Property Name="OutgoingMeetings" Type="int" />
+          <Property Name="GroupMeetings" Type="int" />
+          <Property Name="UrgentMeetings" Type="int" />
+          <Property Name="TotalMinutes" Type="int" />
+          <Property Name="TotalHours" Type="float" />
+        </EntityType>
+        <Association Name="FK__Appointme__Indiv__08B54D69">
+          <End Role="Individuals" Type="Self.Individuals" Multiplicity="0..1" />
+          <End Role="Appointments" Type="Self.Appointments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Individuals">
+              <PropertyRef Name="NationalCode" />
+            </Principal>
+            <Dependent Role="Appointments">
+              <PropertyRef Name="IndividualNationalCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Appointme__Locat__0A9D95DB">
+          <End Role="Locations" Type="Self.Locations" Multiplicity="1" />
+          <End Role="Appointments" Type="Self.Appointments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Locations">
+              <PropertyRef Name="LocationID" />
+            </Principal>
+            <Dependent Role="Appointments">
+              <PropertyRef Name="LocationID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Appointme__Organ__09A971A2">
+          <End Role="Organizations" Type="Self.Organizations" Multiplicity="0..1" />
+          <End Role="Appointments" Type="Self.Appointments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Organizations">
+              <PropertyRef Name="OrganizationID" />
+            </Principal>
+            <Dependent Role="Appointments">
+              <PropertyRef Name="OrganizationID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Locations__Paren__66603565">
+          <End Role="Organizations" Type="Self.Organizations" Multiplicity="0..1" />
+          <End Role="Locations" Type="Self.Locations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Organizations">
+              <PropertyRef Name="OrganizationID" />
+            </Principal>
+            <Dependent Role="Locations">
+              <PropertyRef Name="ParentOrganizationID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="CheckInAppointmentSp" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="AppointmentID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="CheckOutAppointmentSp" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="AppointmentID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="CheckTimeConflictFn" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="bit">
+          <Parameter Name="AppointmentDate" Type="date" Mode="In" />
+          <Parameter Name="StartTime" Type="datetime" Mode="In" />
+          <Parameter Name="EndTime" Type="datetime" Mode="In" />
+          <Parameter Name="LocationID" Type="int" Mode="In" />
+          <Parameter Name="ExcludeAppointmentID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="GetTodayAppointmentsSp" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="SearchAppointmentsSp" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="DateFrom" Type="nvarchar" Mode="In" />
+          <Parameter Name="DateTo" Type="nvarchar" Mode="In" />
+          <Parameter Name="ParticipantName" Type="nvarchar" Mode="In" />
+          <Parameter Name="Status" Type="nvarchar" Mode="In" />
+          <Parameter Name="Priority" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="UpdateParticipantStatsSp" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="AppointmentID" Type="int" Mode="In" />
+        </Function>
+        <EntityContainer Name="AppointmentModelStoreContainer">
+          <EntitySet Name="Account" EntityType="Self.Account" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Appointments" EntityType="Self.Appointments" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Individuals" EntityType="Self.Individuals" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Locations" EntityType="Self.Locations" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Organizations" EntityType="Self.Organizations" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SystemSettings" EntityType="Self.SystemSettings" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AlertsView" EntityType="Self.AlertsView" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [AlertsView].[AlertType] AS [AlertType], 
+    [AlertsView].[AppointmentID] AS [AppointmentID], 
+    [AlertsView].[ParticipantName] AS [ParticipantName], 
+    [AlertsView].[AppointmentDateShamsi] AS [AppointmentDateShamsi], 
+    [AlertsView].[ScheduledTime] AS [ScheduledTime], 
+    [AlertsView].[Subject] AS [Subject], 
+    [AlertsView].[Priority] AS [Priority], 
+    [AlertsView].[MinutesLate] AS [MinutesLate], 
+    [AlertsView].[LocationName] AS [LocationName], 
+    [AlertsView].[AlertIcon] AS [AlertIcon]
+    FROM [dbo].[AlertsView] AS [AlertsView]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="AppointmentSearchView" EntityType="Self.AppointmentSearchView" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [AppointmentSearchView].[AppointmentID] AS [AppointmentID], 
+    [AppointmentSearchView].[تاریخ شمسی] AS [تاریخ شمسی], 
+    [AppointmentSearchView].[نوع ملاقات] AS [نوع ملاقات], 
+    [AppointmentSearchView].[نام طرف ملاقات] AS [نام طرف ملاقات], 
+    [AppointmentSearchView].[کد ملی/شناسه] AS [کد ملی/شناسه], 
+    [AppointmentSearchView].[سمت/نماینده] AS [سمت/نماینده], 
+    [AppointmentSearchView].[نوع حضور] AS [نوع حضور], 
+    [AppointmentSearchView].[توضیح گروه] AS [توضیح گروه], 
+    [AppointmentSearchView].[موضوع] AS [موضوع], 
+    [AppointmentSearchView].[نوع جلسه] AS [نوع جلسه], 
+    [AppointmentSearchView].[مکان] AS [مکان], 
+    [AppointmentSearchView].[نوع مکان] AS [نوع مکان], 
+    [AppointmentSearchView].[زمان شروع] AS [زمان شروع], 
+    [AppointmentSearchView].[زمان پایان] AS [زمان پایان], 
+    [AppointmentSearchView].[مدت برنامه‌ریزی (دقیقه)] AS [مدت برنامه‌ریزی (دقیقه)], 
+    [AppointmentSearchView].[وضعیت] AS [وضعیت], 
+    [AppointmentSearchView].[اولویت] AS [اولویت], 
+    [AppointmentSearchView].[زمان واقعی شروع] AS [زمان واقعی شروع], 
+    [AppointmentSearchView].[زمان واقعی پایان] AS [زمان واقعی پایان], 
+    [AppointmentSearchView].[مدت زمان واقعی] AS [مدت زمان واقعی], 
+    [AppointmentSearchView].[تاریخ ثبت] AS [تاریخ ثبت], 
+    [AppointmentSearchView].[یادداشت‌ها] AS [یادداشت‌ها]
+    FROM [dbo].[AppointmentSearchView] AS [AppointmentSearchView]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="ExternalMeetingsView" EntityType="Self.ExternalMeetingsView" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [ExternalMeetingsView].[AppointmentID] AS [AppointmentID], 
+    [ExternalMeetingsView].[AppointmentDateShamsi] AS [AppointmentDateShamsi], 
+    [ExternalMeetingsView].[ParticipantName] AS [ParticipantName], 
+    [ExternalMeetingsView].[MeetingSize] AS [MeetingSize], 
+    [ExternalMeetingsView].[Subject] AS [Subject], 
+    [ExternalMeetingsView].[LocationName] AS [LocationName], 
+    [ExternalMeetingsView].[Address] AS [Address], 
+    [ExternalMeetingsView].[TravelTimeMinutes] AS [TravelTimeMinutes], 
+    [ExternalMeetingsView].[StartTime] AS [StartTime], 
+    [ExternalMeetingsView].[EndTime] AS [EndTime], 
+    [ExternalMeetingsView].[Duration] AS [Duration], 
+    [ExternalMeetingsView].[DepartureTime] AS [DepartureTime], 
+    [ExternalMeetingsView].[ReturnTime] AS [ReturnTime], 
+    [ExternalMeetingsView].[TotalTravelMinutes] AS [TotalTravelMinutes], 
+    [ExternalMeetingsView].[AccompanyingPersons] AS [AccompanyingPersons], 
+    [ExternalMeetingsView].[AppointmentStatus] AS [AppointmentStatus], 
+    [ExternalMeetingsView].[Priority] AS [Priority], 
+    [ExternalMeetingsView].[Notes] AS [Notes]
+    FROM [dbo].[ExternalMeetingsView] AS [ExternalMeetingsView]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="LocationUsageAnalysisView" EntityType="Self.LocationUsageAnalysisView" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [LocationUsageAnalysisView].[LocationName] AS [LocationName], 
+    [LocationUsageAnalysisView].[LocationType] AS [LocationType], 
+    [LocationUsageAnalysisView].[Capacity] AS [Capacity], 
+    [LocationUsageAnalysisView].[TravelTimeMinutes] AS [TravelTimeMinutes], 
+    [LocationUsageAnalysisView].[TotalUsage] AS [TotalUsage], 
+    [LocationUsageAnalysisView].[TotalPeople] AS [TotalPeople], 
+    [LocationUsageAnalysisView].[UsagePercent] AS [UsagePercent], 
+    [LocationUsageAnalysisView].[OverCapacityMeetings] AS [OverCapacityMeetings], 
+    [LocationUsageAnalysisView].[TotalMinutes] AS [TotalMinutes], 
+    [LocationUsageAnalysisView].[TotalHours] AS [TotalHours], 
+    [LocationUsageAnalysisView].[LastUsedDate] AS [LastUsedDate], 
+    [LocationUsageAnalysisView].[AvgGroupSize] AS [AvgGroupSize]
+    FROM [dbo].[LocationUsageAnalysisView] AS [LocationUsageAnalysisView]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="ParticipantsDropdownView" EntityType="Self.ParticipantsDropdownView" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [ParticipantsDropdownView].[ParticipantType] AS [ParticipantType], 
+    [ParticipantsDropdownView].[ParticipantID] AS [ParticipantID], 
+    [ParticipantsDropdownView].[DisplayName] AS [DisplayName], 
+    [ParticipantsDropdownView].[ParticipantName] AS [ParticipantName], 
+    [ParticipantsDropdownView].[MeetingCount] AS [MeetingCount], 
+    [ParticipantsDropdownView].[LastMeetingDate] AS [LastMeetingDate], 
+    [ParticipantsDropdownView].[TypeIcon] AS [TypeIcon]
+    FROM [dbo].[ParticipantsDropdownView] AS [ParticipantsDropdownView]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="SystemPerformanceReportView" EntityType="Self.SystemPerformanceReportView" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [SystemPerformanceReportView].[Category] AS [Category], 
+    [SystemPerformanceReportView].[TotalRecords] AS [TotalRecords], 
+    [SystemPerformanceReportView].[Last30Days] AS [Last30Days], 
+    [SystemPerformanceReportView].[Last7Days] AS [Last7Days], 
+    [SystemPerformanceReportView].[Today] AS [Today], 
+    [SystemPerformanceReportView].[CompletedMeetings] AS [CompletedMeetings], 
+    [SystemPerformanceReportView].[CancelledMeetings] AS [CancelledMeetings], 
+    [SystemPerformanceReportView].[CompletionRate] AS [CompletionRate], 
+    [SystemPerformanceReportView].[TotalActualMinutes] AS [TotalActualMinutes], 
+    [SystemPerformanceReportView].[TotalActualHours] AS [TotalActualHours], 
+    [SystemPerformanceReportView].[TotalDelayMinutes] AS [TotalDelayMinutes], 
+    [SystemPerformanceReportView].[AvgDelayMinutes] AS [AvgDelayMinutes]
+    FROM [dbo].[SystemPerformanceReportView] AS [SystemPerformanceReportView]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="SystemStatsView" EntityType="Self.SystemStatsView" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [SystemStatsView].[Period] AS [Period], 
+    [SystemStatsView].[TotalMeetings] AS [TotalMeetings], 
+    [SystemStatsView].[IncomingMeetings] AS [IncomingMeetings], 
+    [SystemStatsView].[OutgoingMeetings] AS [OutgoingMeetings], 
+    [SystemStatsView].[IndividualMeetings] AS [IndividualMeetings], 
+    [SystemStatsView].[OrganizationMeetings] AS [OrganizationMeetings], 
+    [SystemStatsView].[GroupMeetings] AS [GroupMeetings], 
+    [SystemStatsView].[TotalPeople] AS [TotalPeople], 
+    [SystemStatsView].[UrgentMeetings] AS [UrgentMeetings], 
+    [SystemStatsView].[CompletedMeetings] AS [CompletedMeetings], 
+    [SystemStatsView].[ExternalMeetings] AS [ExternalMeetings]
+    FROM [dbo].[SystemStatsView] AS [SystemStatsView]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="TodayAppointmentsView" EntityType="Self.TodayAppointmentsView" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [TodayAppointmentsView].[AppointmentID] AS [AppointmentID], 
+    [TodayAppointmentsView].[AppointmentType] AS [AppointmentType], 
+    [TodayAppointmentsView].[AppointmentTypeText] AS [AppointmentTypeText], 
+    [TodayAppointmentsView].[ParticipantName] AS [ParticipantName], 
+    [TodayAppointmentsView].[ParticipantID] AS [ParticipantID], 
+    [TodayAppointmentsView].[ParticipantRole] AS [ParticipantRole], 
+    [TodayAppointmentsView].[ParticipantIcon] AS [ParticipantIcon], 
+    [TodayAppointmentsView].[GroupInfo] AS [GroupInfo], 
+    [TodayAppointmentsView].[GroupDescription] AS [GroupDescription], 
+    [TodayAppointmentsView].[Subject] AS [Subject], 
+    [TodayAppointmentsView].[MeetingType] AS [MeetingType], 
+    [TodayAppointmentsView].[LocationName] AS [LocationName], 
+    [TodayAppointmentsView].[LocationType] AS [LocationType], 
+    [TodayAppointmentsView].[Capacity] AS [Capacity], 
+    [TodayAppointmentsView].[TravelTimeMinutes] AS [TravelTimeMinutes], 
+    [TodayAppointmentsView].[StartTime] AS [StartTime], 
+    [TodayAppointmentsView].[EndTime] AS [EndTime], 
+    [TodayAppointmentsView].[ScheduledDuration] AS [ScheduledDuration], 
+    [TodayAppointmentsView].[AppointmentStatus] AS [AppointmentStatus], 
+    [TodayAppointmentsView].[Priority] AS [Priority], 
+    [TodayAppointmentsView].[PriorityIcon] AS [PriorityIcon], 
+    [TodayAppointmentsView].[ActualStart] AS [ActualStart], 
+    [TodayAppointmentsView].[ActualEnd] AS [ActualEnd], 
+    [TodayAppointmentsView].[ActualDuration] AS [ActualDuration], 
+    [TodayAppointmentsView].[CapacityStatus] AS [CapacityStatus], 
+    [TodayAppointmentsView].[LateStatus] AS [LateStatus], 
+    [TodayAppointmentsView].[AccompanyingPersons] AS [AccompanyingPersons], 
+    [TodayAppointmentsView].[Notes] AS [Notes]
+    FROM [dbo].[TodayAppointmentsView] AS [TodayAppointmentsView]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="TopIndividualsView" EntityType="Self.TopIndividualsView" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [TopIndividualsView].[NationalCode] AS [NationalCode], 
+    [TopIndividualsView].[FullName] AS [FullName], 
+    [TopIndividualsView].[Position] AS [Position], 
+    [TopIndividualsView].[OrganizationDept] AS [OrganizationDept], 
+    [TopIndividualsView].[TotalMeetings] AS [TotalMeetings], 
+    [TopIndividualsView].[GroupMeetings] AS [GroupMeetings], 
+    [TopIndividualsView].[IndividualMeetings] AS [IndividualMeetings], 
+    [TopIndividualsView].[TotalMinutes] AS [TotalMinutes], 
+    [TopIndividualsView].[TotalHours] AS [TotalHours], 
+    [TopIndividualsView].[AvgDurationMinutes] AS [AvgDurationMinutes], 
+    [TopIndividualsView].[LastMeetingDate] AS [LastMeetingDate], 
+    [TopIndividualsView].[LastMeetingShamsi] AS [LastMeetingShamsi], 
+    [TopIndividualsView].[FirstMeetingDate] AS [FirstMeetingDate], 
+    [TopIndividualsView].[UrgentMeetings] AS [UrgentMeetings], 
+    [TopIndividualsView].[ShowUpRate] AS [ShowUpRate]
+    FROM [dbo].[TopIndividualsView] AS [TopIndividualsView]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="TopOrganizationsView" EntityType="Self.TopOrganizationsView" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [TopOrganizationsView].[OrganizationName] AS [OrganizationName], 
+    [TopOrganizationsView].[OrganizationType] AS [OrganizationType], 
+    [TopOrganizationsView].[ContactPerson] AS [ContactPerson], 
+    [TopOrganizationsView].[ContactPersonPhone] AS [ContactPersonPhone], 
+    [TopOrganizationsView].[TotalMeetings] AS [TotalMeetings], 
+    [TopOrganizationsView].[GroupMeetings] AS [GroupMeetings], 
+    [TopOrganizationsView].[TotalGroupParticipants] AS [TotalGroupParticipants], 
+    [TopOrganizationsView].[TheyVisitedUs] AS [TheyVisitedUs], 
+    [TopOrganizationsView].[WeVisitedThem] AS [WeVisitedThem], 
+    [TopOrganizationsView].[LastMeetingDate] AS [LastMeetingDate], 
+    [TopOrganizationsView].[LastMeetingShamsi] AS [LastMeetingShamsi], 
+    [TopOrganizationsView].[CompletionRate] AS [CompletionRate]
+    FROM [dbo].[TopOrganizationsView] AS [TopOrganizationsView]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="WeeklyDetailedStatsView" EntityType="Self.WeeklyDetailedStatsView" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [WeeklyDetailedStatsView].[AppointmentDateShamsi] AS [AppointmentDateShamsi], 
+    [WeeklyDetailedStatsView].[AppointmentDate] AS [AppointmentDate], 
+    [WeeklyDetailedStatsView].[TotalAppointments] AS [TotalAppointments], 
+    [WeeklyDetailedStatsView].[TotalPeople] AS [TotalPeople], 
+    [WeeklyDetailedStatsView].[IncomingMeetings] AS [IncomingMeetings], 
+    [WeeklyDetailedStatsView].[OutgoingMeetings] AS [OutgoingMeetings], 
+    [WeeklyDetailedStatsView].[GroupMeetings] AS [GroupMeetings], 
+    [WeeklyDetailedStatsView].[UrgentMeetings] AS [UrgentMeetings], 
+    [WeeklyDetailedStatsView].[TotalMinutes] AS [TotalMinutes], 
+    [WeeklyDetailedStatsView].[TotalHours] AS [TotalHours]
+    FROM [dbo].[WeeklyDetailedStatsView] AS [WeeklyDetailedStatsView]</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="FK__Appointme__Indiv__08B54D69" Association="Self.FK__Appointme__Indiv__08B54D69">
+            <End Role="Individuals" EntitySet="Individuals" />
+            <End Role="Appointments" EntitySet="Appointments" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Appointme__Locat__0A9D95DB" Association="Self.FK__Appointme__Locat__0A9D95DB">
+            <End Role="Locations" EntitySet="Locations" />
+            <End Role="Appointments" EntitySet="Appointments" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Appointme__Organ__09A971A2" Association="Self.FK__Appointme__Organ__09A971A2">
+            <End Role="Organizations" EntitySet="Organizations" />
+            <End Role="Appointments" EntitySet="Appointments" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Locations__Paren__66603565" Association="Self.FK__Locations__Paren__66603565">
+            <End Role="Organizations" EntitySet="Organizations" />
+            <End Role="Locations" EntitySet="Locations" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="AppointmentModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Account">
+          <Key>
+            <PropertyRef Name="Uid" />
+          </Key>
+          <Property Name="Uid" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Username" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="Appointment">
+          <Key>
+            <PropertyRef Name="AppointmentID" />
+          </Key>
+          <Property Name="AppointmentID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AppointmentType" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ParticipantType" Type="String" MaxLength="15" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="IndividualNationalCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="OrganizationID" Type="Int32" />
+          <Property Name="IsGroupMeeting" Type="Boolean" />
+          <Property Name="GroupSize" Type="Int32" />
+          <Property Name="GroupDescription" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="AppointmentDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="AppointmentDateShamsi" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ScheduledStartTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ScheduledEndTime" Type="DateTime" Precision="3" />
+          <Property Name="ActualStartTime" Type="DateTime" Precision="3" />
+          <Property Name="ActualEndTime" Type="DateTime" Precision="3" />
+          <Property Name="LocationID" Type="Int32" Nullable="false" />
+          <Property Name="Subject" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="MeetingType" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="AppointmentStatus" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Priority" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="AccompanyingPersons" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Notes" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="CreateDate" Type="DateTime" Precision="3" />
+          <Property Name="ModifyDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ReminderSent" Type="Boolean" />
+          <NavigationProperty Name="Individual" Relationship="Self.FK__Appointme__Indiv__08B54D69" FromRole="Appointments" ToRole="Individuals" />
+          <NavigationProperty Name="Location" Relationship="Self.FK__Appointme__Locat__0A9D95DB" FromRole="Appointments" ToRole="Locations" />
+          <NavigationProperty Name="Organization" Relationship="Self.FK__Appointme__Organ__09A971A2" FromRole="Appointments" ToRole="Organizations" />
+        </EntityType>
+        <EntityType Name="Individual">
+          <Key>
+            <PropertyRef Name="NationalCode" />
+          </Key>
+          <Property Name="NationalCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="FullName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="OrganizationDept" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="PhoneNumber" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="Position" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PersonnelCode" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Notes" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="CreateDate" Type="DateTime" Precision="3" />
+          <Property Name="LastVisitDate" Type="DateTime" Precision="3" />
+          <Property Name="VisitCount" Type="Int32" />
+          <Property Name="IsActive" Type="Boolean" />
+          <NavigationProperty Name="Appointments" Relationship="Self.FK__Appointme__Indiv__08B54D69" FromRole="Individuals" ToRole="Appointments" />
+        </EntityType>
+        <EntityType Name="Location">
+          <Key>
+            <PropertyRef Name="LocationID" />
+          </Key>
+          <Property Name="LocationID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LocationName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="LocationType" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Address" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="ContactInfo" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Capacity" Type="Int32" />
+          <Property Name="HasProjector" Type="Boolean" />
+          <Property Name="HasScreen" Type="Boolean" />
+          <Property Name="HasMicrophone" Type="Boolean" />
+          <Property Name="TravelTimeMinutes" Type="Int32" />
+          <Property Name="IsActive" Type="Boolean" />
+          <Property Name="ParentOrganizationID" Type="Int32" />
+          <NavigationProperty Name="Appointments" Relationship="Self.FK__Appointme__Locat__0A9D95DB" FromRole="Locations" ToRole="Appointments" />
+          <NavigationProperty Name="Organization" Relationship="Self.FK__Locations__Paren__66603565" FromRole="Locations" ToRole="Organizations" />
+        </EntityType>
+        <EntityType Name="Organization">
+          <Key>
+            <PropertyRef Name="OrganizationID" />
+          </Key>
+          <Property Name="OrganizationID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OrganizationName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="OrganizationType" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="Address" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="PhoneNumber" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="ContactPerson" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ContactPersonPhone" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="Website" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Notes" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="CreateDate" Type="DateTime" Precision="3" />
+          <Property Name="LastMeetingDate" Type="DateTime" Precision="3" />
+          <Property Name="MeetingCount" Type="Int32" />
+          <Property Name="IsActive" Type="Boolean" />
+          <NavigationProperty Name="Appointments" Relationship="Self.FK__Appointme__Organ__09A971A2" FromRole="Organizations" ToRole="Appointments" />
+          <NavigationProperty Name="Locations" Relationship="Self.FK__Locations__Paren__66603565" FromRole="Organizations" ToRole="Locations" />
+        </EntityType>
+        <EntityType Name="SystemSetting">
+          <Key>
+            <PropertyRef Name="SettingID" />
+          </Key>
+          <Property Name="SettingID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SettingName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="SettingValue" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="SettingDescription" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Category" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="LastModified" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="AlertsView">
+          <Key>
+            <PropertyRef Name="AlertType" />
+            <PropertyRef Name="AppointmentID" />
+            <PropertyRef Name="AppointmentDateShamsi" />
+            <PropertyRef Name="LocationName" />
+            <PropertyRef Name="AlertIcon" />
+          </Key>
+          <Property Name="AlertType" Type="String" MaxLength="16" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="AppointmentID" Type="Int32" Nullable="false" />
+          <Property Name="ParticipantName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="AppointmentDateShamsi" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ScheduledTime" Type="String" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="Subject" Type="String" MaxLength="279" FixedLength="false" Unicode="true" />
+          <Property Name="Priority" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="MinutesLate" Type="Int32" />
+          <Property Name="LocationName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="AlertIcon" Type="String" MaxLength="2" FixedLength="false" Unicode="true" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AppointmentSearchView">
+          <Key>
+            <PropertyRef Name="AppointmentID" />
+            <PropertyRef Name="تاریخ_شمسی" />
+            <PropertyRef Name="نوع_ملاقات" />
+            <PropertyRef Name="موضوع" />
+            <PropertyRef Name="مکان" />
+            <PropertyRef Name="نوع_مکان" />
+          </Key>
+          <Property Name="AppointmentID" Type="Int32" Nullable="false" />
+          <Property Name="تاریخ_شمسی" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="نوع_ملاقات" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="نام_طرف_ملاقات" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="کد_ملی_شناسه" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="سمت_نماینده" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="نوع_حضور" Type="String" MaxLength="42" FixedLength="false" Unicode="true" />
+          <Property Name="توضیح_گروه" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="موضوع" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="نوع_جلسه" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="مکان" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="نوع_مکان" Type="String" MaxLength="5" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="زمان_شروع" Type="String" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="زمان_پایان" Type="String" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="مدت_برنامه_ریزی__دقیقه_" Type="Int32" />
+          <Property Name="وضعیت" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="اولویت" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="زمان_واقعی_شروع" Type="String" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="زمان_واقعی_پایان" Type="String" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="مدت_زمان_واقعی" Type="String" MaxLength="36" FixedLength="false" Unicode="true" />
+          <Property Name="تاریخ_ثبت" Type="DateTime" Precision="3" />
+          <Property Name="یادداشت_ها" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="ExternalMeetingsView">
+          <Key>
+            <PropertyRef Name="AppointmentID" />
+            <PropertyRef Name="AppointmentDateShamsi" />
+            <PropertyRef Name="Subject" />
+            <PropertyRef Name="LocationName" />
+          </Key>
+          <Property Name="AppointmentID" Type="Int32" Nullable="false" />
+          <Property Name="AppointmentDateShamsi" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ParticipantName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="MeetingSize" Type="String" MaxLength="42" FixedLength="false" Unicode="true" />
+          <Property Name="Subject" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="LocationName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Address" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="TravelTimeMinutes" Type="Int32" />
+          <Property Name="StartTime" Type="String" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="EndTime" Type="String" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="Duration" Type="Int32" />
+          <Property Name="DepartureTime" Type="String" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="ReturnTime" Type="String" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="TotalTravelMinutes" Type="Int32" />
+          <Property Name="AccompanyingPersons" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="AppointmentStatus" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Priority" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Notes" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="LocationUsageAnalysisView">
+          <Key>
+            <PropertyRef Name="LocationName" />
+            <PropertyRef Name="LocationType" />
+          </Key>
+          <Property Name="LocationName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="LocationType" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Capacity" Type="Int32" />
+          <Property Name="TravelTimeMinutes" Type="Int32" />
+          <Property Name="TotalUsage" Type="Int32" />
+          <Property Name="TotalPeople" Type="Int32" />
+          <Property Name="UsagePercent" Type="Double" />
+          <Property Name="OverCapacityMeetings" Type="Int32" />
+          <Property Name="TotalMinutes" Type="Int32" />
+          <Property Name="TotalHours" Type="Double" />
+          <Property Name="LastUsedDate" Type="DateTime" Precision="0" />
+          <Property Name="AvgGroupSize" Type="Double" />
+        </EntityType>
+        <EntityType Name="ParticipantsDropdownView">
+          <Key>
+            <PropertyRef Name="ParticipantType" />
+            <PropertyRef Name="ParticipantName" />
+            <PropertyRef Name="TypeIcon" />
+          </Key>
+          <Property Name="ParticipantType" Type="String" MaxLength="7" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ParticipantID" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="DisplayName" Type="String" MaxLength="256" FixedLength="false" Unicode="true" />
+          <Property Name="ParticipantName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="MeetingCount" Type="Int32" />
+          <Property Name="LastMeetingDate" Type="DateTime" Precision="3" />
+          <Property Name="TypeIcon" Type="String" MaxLength="2" FixedLength="false" Unicode="true" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SystemPerformanceReportView">
+          <Key>
+            <PropertyRef Name="Category" />
+          </Key>
+          <Property Name="Category" Type="String" MaxLength="16" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TotalRecords" Type="Int32" />
+          <Property Name="Last30Days" Type="Int32" />
+          <Property Name="Last7Days" Type="Int32" />
+          <Property Name="Today" Type="Int32" />
+          <Property Name="CompletedMeetings" Type="Int32" />
+          <Property Name="CancelledMeetings" Type="Int32" />
+          <Property Name="CompletionRate" Type="Double" />
+          <Property Name="TotalActualMinutes" Type="Int32" />
+          <Property Name="TotalActualHours" Type="Double" />
+          <Property Name="TotalDelayMinutes" Type="Int32" />
+          <Property Name="AvgDelayMinutes" Type="Double" />
+        </EntityType>
+        <EntityType Name="SystemStatsView">
+          <Key>
+            <PropertyRef Name="Period" />
+          </Key>
+          <Property Name="Period" Type="String" MaxLength="8" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TotalMeetings" Type="Int32" />
+          <Property Name="IncomingMeetings" Type="Int32" />
+          <Property Name="OutgoingMeetings" Type="Int32" />
+          <Property Name="IndividualMeetings" Type="Int32" />
+          <Property Name="OrganizationMeetings" Type="Int32" />
+          <Property Name="GroupMeetings" Type="Int32" />
+          <Property Name="TotalPeople" Type="Int32" />
+          <Property Name="UrgentMeetings" Type="Int32" />
+          <Property Name="CompletedMeetings" Type="Int32" />
+          <Property Name="ExternalMeetings" Type="Int32" />
+        </EntityType>
+        <EntityType Name="TodayAppointmentsView">
+          <Key>
+            <PropertyRef Name="AppointmentID" />
+            <PropertyRef Name="AppointmentType" />
+            <PropertyRef Name="AppointmentTypeText" />
+            <PropertyRef Name="ParticipantIcon" />
+            <PropertyRef Name="Subject" />
+            <PropertyRef Name="LocationName" />
+            <PropertyRef Name="LocationType" />
+            <PropertyRef Name="PriorityIcon" />
+            <PropertyRef Name="CapacityStatus" />
+            <PropertyRef Name="LateStatus" />
+          </Key>
+          <Property Name="AppointmentID" Type="Int32" Nullable="false" />
+          <Property Name="AppointmentType" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="AppointmentTypeText" Type="String" MaxLength="15" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ParticipantName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ParticipantID" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="ParticipantRole" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ParticipantIcon" Type="String" MaxLength="2" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="GroupInfo" Type="String" MaxLength="37" FixedLength="false" Unicode="true" />
+          <Property Name="GroupDescription" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Subject" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="MeetingType" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="LocationName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="LocationType" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Capacity" Type="Int32" />
+          <Property Name="TravelTimeMinutes" Type="Int32" />
+          <Property Name="StartTime" Type="String" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="EndTime" Type="String" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="ScheduledDuration" Type="Int32" />
+          <Property Name="AppointmentStatus" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Priority" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="PriorityIcon" Type="String" MaxLength="2" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ActualStart" Type="String" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="ActualEnd" Type="String" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="ActualDuration" Type="Int32" />
+          <Property Name="CapacityStatus" Type="String" MaxLength="14" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="LateStatus" Type="String" MaxLength="13" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="AccompanyingPersons" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Notes" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="TopIndividualsView">
+          <Key>
+            <PropertyRef Name="NationalCode" />
+            <PropertyRef Name="FullName" />
+          </Key>
+          <Property Name="NationalCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="FullName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Position" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="OrganizationDept" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="TotalMeetings" Type="Int32" />
+          <Property Name="GroupMeetings" Type="Int32" />
+          <Property Name="IndividualMeetings" Type="Int32" />
+          <Property Name="TotalMinutes" Type="Int32" />
+          <Property Name="TotalHours" Type="Double" />
+          <Property Name="AvgDurationMinutes" Type="Double" />
+          <Property Name="LastMeetingDate" Type="DateTime" Precision="0" />
+          <Property Name="LastMeetingShamsi" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="FirstMeetingDate" Type="DateTime" Precision="0" />
+          <Property Name="UrgentMeetings" Type="Int32" />
+          <Property Name="ShowUpRate" Type="Double" />
+        </EntityType>
+        <EntityType Name="TopOrganizationsView">
+          <Key>
+            <PropertyRef Name="OrganizationName" />
+          </Key>
+          <Property Name="OrganizationName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="OrganizationType" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="ContactPerson" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ContactPersonPhone" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="TotalMeetings" Type="Int32" />
+          <Property Name="GroupMeetings" Type="Int32" />
+          <Property Name="TotalGroupParticipants" Type="Int32" />
+          <Property Name="TheyVisitedUs" Type="Int32" />
+          <Property Name="WeVisitedThem" Type="Int32" />
+          <Property Name="LastMeetingDate" Type="DateTime" Precision="0" />
+          <Property Name="LastMeetingShamsi" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="CompletionRate" Type="Double" />
+        </EntityType>
+        <EntityType Name="WeeklyDetailedStatsView">
+          <Key>
+            <PropertyRef Name="AppointmentDateShamsi" />
+            <PropertyRef Name="AppointmentDate" />
+          </Key>
+          <Property Name="AppointmentDateShamsi" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="AppointmentDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="TotalAppointments" Type="Int32" />
+          <Property Name="TotalPeople" Type="Int32" />
+          <Property Name="IncomingMeetings" Type="Int32" />
+          <Property Name="OutgoingMeetings" Type="Int32" />
+          <Property Name="GroupMeetings" Type="Int32" />
+          <Property Name="UrgentMeetings" Type="Int32" />
+          <Property Name="TotalMinutes" Type="Int32" />
+          <Property Name="TotalHours" Type="Double" />
+        </EntityType>
+        <Association Name="FK__Appointme__Indiv__08B54D69">
+          <End Role="Individuals" Type="Self.Individual" Multiplicity="0..1" />
+          <End Role="Appointments" Type="Self.Appointment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Individuals">
+              <PropertyRef Name="NationalCode" />
+            </Principal>
+            <Dependent Role="Appointments">
+              <PropertyRef Name="IndividualNationalCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Appointme__Locat__0A9D95DB">
+          <End Role="Locations" Type="Self.Location" Multiplicity="1" />
+          <End Role="Appointments" Type="Self.Appointment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Locations">
+              <PropertyRef Name="LocationID" />
+            </Principal>
+            <Dependent Role="Appointments">
+              <PropertyRef Name="LocationID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Appointme__Organ__09A971A2">
+          <End Role="Organizations" Type="Self.Organization" Multiplicity="0..1" />
+          <End Role="Appointments" Type="Self.Appointment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Organizations">
+              <PropertyRef Name="OrganizationID" />
+            </Principal>
+            <Dependent Role="Appointments">
+              <PropertyRef Name="OrganizationID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Locations__Paren__66603565">
+          <End Role="Organizations" Type="Self.Organization" Multiplicity="0..1" />
+          <End Role="Locations" Type="Self.Location" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Organizations">
+              <PropertyRef Name="OrganizationID" />
+            </Principal>
+            <Dependent Role="Locations">
+              <PropertyRef Name="ParentOrganizationID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Database1Entities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Accounts" EntityType="Self.Account" />
+          <EntitySet Name="Appointments" EntityType="Self.Appointment" />
+          <EntitySet Name="Individuals" EntityType="Self.Individual" />
+          <EntitySet Name="Locations" EntityType="Self.Location" />
+          <EntitySet Name="Organizations" EntityType="Self.Organization" />
+          <EntitySet Name="SystemSettings" EntityType="Self.SystemSetting" />
+          <EntitySet Name="AlertsViews" EntityType="Self.AlertsView" />
+          <EntitySet Name="AppointmentSearchViews" EntityType="Self.AppointmentSearchView" />
+          <EntitySet Name="ExternalMeetingsViews" EntityType="Self.ExternalMeetingsView" />
+          <EntitySet Name="LocationUsageAnalysisViews" EntityType="Self.LocationUsageAnalysisView" />
+          <EntitySet Name="ParticipantsDropdownViews" EntityType="Self.ParticipantsDropdownView" />
+          <EntitySet Name="SystemPerformanceReportViews" EntityType="Self.SystemPerformanceReportView" />
+          <EntitySet Name="SystemStatsViews" EntityType="Self.SystemStatsView" />
+          <EntitySet Name="TodayAppointmentsViews" EntityType="Self.TodayAppointmentsView" />
+          <EntitySet Name="TopIndividualsViews" EntityType="Self.TopIndividualsView" />
+          <EntitySet Name="TopOrganizationsViews" EntityType="Self.TopOrganizationsView" />
+          <EntitySet Name="WeeklyDetailedStatsViews" EntityType="Self.WeeklyDetailedStatsView" />
+          <AssociationSet Name="FK__Appointme__Indiv__08B54D69" Association="Self.FK__Appointme__Indiv__08B54D69">
+            <End Role="Individuals" EntitySet="Individuals" />
+            <End Role="Appointments" EntitySet="Appointments" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Appointme__Locat__0A9D95DB" Association="Self.FK__Appointme__Locat__0A9D95DB">
+            <End Role="Locations" EntitySet="Locations" />
+            <End Role="Appointments" EntitySet="Appointments" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Appointme__Organ__09A971A2" Association="Self.FK__Appointme__Organ__09A971A2">
+            <End Role="Organizations" EntitySet="Organizations" />
+            <End Role="Appointments" EntitySet="Appointments" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Locations__Paren__66603565" Association="Self.FK__Locations__Paren__66603565">
+            <End Role="Organizations" EntitySet="Organizations" />
+            <End Role="Locations" EntitySet="Locations" />
+          </AssociationSet>
+          <FunctionImport Name="CheckInAppointmentSp" ReturnType="Collection(AppointmentModel.CheckInAppointmentSp_Result)">
+            <Parameter Name="AppointmentID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="CheckOutAppointmentSp" ReturnType="Collection(AppointmentModel.CheckOutAppointmentSp_Result)">
+            <Parameter Name="AppointmentID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="GetTodayAppointmentsSp" ReturnType="Collection(AppointmentModel.GetTodayAppointmentsSp_Result)" />
+          <FunctionImport Name="SearchAppointmentsSp" ReturnType="Collection(AppointmentModel.SearchAppointmentsSp_Result)">
+            <Parameter Name="DateFrom" Mode="In" Type="String" />
+            <Parameter Name="DateTo" Mode="In" Type="String" />
+            <Parameter Name="ParticipantName" Mode="In" Type="String" />
+            <Parameter Name="Status" Mode="In" Type="String" />
+            <Parameter Name="Priority" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="UpdateParticipantStatsSp">
+            <Parameter Name="AppointmentID" Mode="In" Type="Int32" />
+          </FunctionImport>
+        </EntityContainer>
+        <ComplexType Name="CheckInAppointmentSp_Result">
+          <Property Type="String" Name="Result" Nullable="false" MaxLength="7" />
+          <Property Type="String" Name="CheckInTime" Nullable="true" MaxLength="4000" />
+        </ComplexType>
+        <ComplexType Name="CheckOutAppointmentSp_Result">
+          <Property Type="String" Name="Result" Nullable="false" MaxLength="7" />
+          <Property Type="String" Name="CheckOutTime" Nullable="true" MaxLength="4000" />
+          <Property Type="Int32" Name="DurationMinutes" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="GetTodayAppointmentsSp_Result">
+          <Property Type="Int32" Name="AppointmentID" Nullable="false" />
+          <Property Type="String" Name="AppointmentType" Nullable="false" MaxLength="20" />
+          <Property Type="String" Name="AppointmentTypeText" Nullable="false" MaxLength="15" />
+          <Property Type="String" Name="ParticipantName" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="ParticipantID" Nullable="true" MaxLength="10" />
+          <Property Type="String" Name="ParticipantRole" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="ParticipantIcon" Nullable="false" MaxLength="2" />
+          <Property Type="String" Name="GroupInfo" Nullable="true" MaxLength="37" />
+          <Property Type="String" Name="GroupDescription" Nullable="true" MaxLength="200" />
+          <Property Type="String" Name="Subject" Nullable="false" MaxLength="200" />
+          <Property Type="String" Name="MeetingType" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="LocationName" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="LocationType" Nullable="false" MaxLength="20" />
+          <Property Type="Int32" Name="Capacity" Nullable="true" />
+          <Property Type="Int32" Name="TravelTimeMinutes" Nullable="true" />
+          <Property Type="String" Name="StartTime" Nullable="true" MaxLength="4000" />
+          <Property Type="String" Name="EndTime" Nullable="true" MaxLength="4000" />
+          <Property Type="Int32" Name="ScheduledDuration" Nullable="true" />
+          <Property Type="String" Name="AppointmentStatus" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="Priority" Nullable="true" MaxLength="10" />
+          <Property Type="String" Name="PriorityIcon" Nullable="false" MaxLength="2" />
+          <Property Type="String" Name="ActualStart" Nullable="true" MaxLength="4000" />
+          <Property Type="String" Name="ActualEnd" Nullable="true" MaxLength="4000" />
+          <Property Type="Int32" Name="ActualDuration" Nullable="true" />
+          <Property Type="String" Name="CapacityStatus" Nullable="false" MaxLength="14" />
+          <Property Type="String" Name="LateStatus" Nullable="false" MaxLength="13" />
+          <Property Type="String" Name="AccompanyingPersons" Nullable="true" MaxLength="200" />
+          <Property Type="String" Name="Notes" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="SearchAppointmentsSp_Result">
+          <Property Type="Int32" Name="AppointmentID" Nullable="false" />
+          <Property Type="String" Name="تاریخ_شمسی" Nullable="false" MaxLength="10" />
+          <Property Type="String" Name="نوع_ملاقات" Nullable="false" MaxLength="12" />
+          <Property Type="String" Name="نام_طرف_ملاقات" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="کد_ملی_شناسه" Nullable="true" MaxLength="10" />
+          <Property Type="String" Name="سمت_نماینده" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="نوع_حضور" Nullable="true" MaxLength="42" />
+          <Property Type="String" Name="توضیح_گروه" Nullable="true" MaxLength="200" />
+          <Property Type="String" Name="موضوع" Nullable="false" MaxLength="200" />
+          <Property Type="String" Name="نوع_جلسه" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="مکان" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="نوع_مکان" Nullable="false" MaxLength="5" />
+          <Property Type="String" Name="زمان_شروع" Nullable="true" MaxLength="4000" />
+          <Property Type="String" Name="زمان_پایان" Nullable="true" MaxLength="4000" />
+          <Property Type="Int32" Name="مدت_برنامه‌ریزی__دقیقه_" Nullable="true" />
+          <Property Type="String" Name="وضعیت" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="اولویت" Nullable="true" MaxLength="10" />
+          <Property Type="String" Name="زمان_واقعی_شروع" Nullable="true" MaxLength="4000" />
+          <Property Type="String" Name="زمان_واقعی_پایان" Nullable="true" MaxLength="4000" />
+          <Property Type="String" Name="مدت_زمان_واقعی" Nullable="true" MaxLength="36" />
+          <Property Type="DateTime" Name="تاریخ_ثبت" Nullable="true" Precision="23" />
+          <Property Type="String" Name="یادداشت‌ها" Nullable="true" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="AppointmentModelStoreContainer" CdmEntityContainer="Database1Entities">
+          <EntitySetMapping Name="Accounts">
+            <EntityTypeMapping TypeName="AppointmentModel.Account">
+              <MappingFragment StoreEntitySet="Account">
+                <ScalarProperty Name="Uid" ColumnName="Uid" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Appointments">
+            <EntityTypeMapping TypeName="AppointmentModel.Appointment">
+              <MappingFragment StoreEntitySet="Appointments">
+                <ScalarProperty Name="AppointmentID" ColumnName="AppointmentID" />
+                <ScalarProperty Name="AppointmentType" ColumnName="AppointmentType" />
+                <ScalarProperty Name="ParticipantType" ColumnName="ParticipantType" />
+                <ScalarProperty Name="IndividualNationalCode" ColumnName="IndividualNationalCode" />
+                <ScalarProperty Name="OrganizationID" ColumnName="OrganizationID" />
+                <ScalarProperty Name="IsGroupMeeting" ColumnName="IsGroupMeeting" />
+                <ScalarProperty Name="GroupSize" ColumnName="GroupSize" />
+                <ScalarProperty Name="GroupDescription" ColumnName="GroupDescription" />
+                <ScalarProperty Name="AppointmentDate" ColumnName="AppointmentDate" />
+                <ScalarProperty Name="AppointmentDateShamsi" ColumnName="AppointmentDateShamsi" />
+                <ScalarProperty Name="ScheduledStartTime" ColumnName="ScheduledStartTime" />
+                <ScalarProperty Name="ScheduledEndTime" ColumnName="ScheduledEndTime" />
+                <ScalarProperty Name="ActualStartTime" ColumnName="ActualStartTime" />
+                <ScalarProperty Name="ActualEndTime" ColumnName="ActualEndTime" />
+                <ScalarProperty Name="LocationID" ColumnName="LocationID" />
+                <ScalarProperty Name="Subject" ColumnName="Subject" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="MeetingType" ColumnName="MeetingType" />
+                <ScalarProperty Name="AppointmentStatus" ColumnName="AppointmentStatus" />
+                <ScalarProperty Name="Priority" ColumnName="Priority" />
+                <ScalarProperty Name="AccompanyingPersons" ColumnName="AccompanyingPersons" />
+                <ScalarProperty Name="Notes" ColumnName="Notes" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="ModifyDate" ColumnName="ModifyDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="ReminderSent" ColumnName="ReminderSent" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Individuals">
+            <EntityTypeMapping TypeName="AppointmentModel.Individual">
+              <MappingFragment StoreEntitySet="Individuals">
+                <ScalarProperty Name="NationalCode" ColumnName="NationalCode" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="OrganizationDept" ColumnName="OrganizationDept" />
+                <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
+                <ScalarProperty Name="Position" ColumnName="Position" />
+                <ScalarProperty Name="PersonnelCode" ColumnName="PersonnelCode" />
+                <ScalarProperty Name="Notes" ColumnName="Notes" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="LastVisitDate" ColumnName="LastVisitDate" />
+                <ScalarProperty Name="VisitCount" ColumnName="VisitCount" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Locations">
+            <EntityTypeMapping TypeName="AppointmentModel.Location">
+              <MappingFragment StoreEntitySet="Locations">
+                <ScalarProperty Name="LocationID" ColumnName="LocationID" />
+                <ScalarProperty Name="LocationName" ColumnName="LocationName" />
+                <ScalarProperty Name="LocationType" ColumnName="LocationType" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="ContactInfo" ColumnName="ContactInfo" />
+                <ScalarProperty Name="Capacity" ColumnName="Capacity" />
+                <ScalarProperty Name="HasProjector" ColumnName="HasProjector" />
+                <ScalarProperty Name="HasScreen" ColumnName="HasScreen" />
+                <ScalarProperty Name="HasMicrophone" ColumnName="HasMicrophone" />
+                <ScalarProperty Name="TravelTimeMinutes" ColumnName="TravelTimeMinutes" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="ParentOrganizationID" ColumnName="ParentOrganizationID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Organizations">
+            <EntityTypeMapping TypeName="AppointmentModel.Organization">
+              <MappingFragment StoreEntitySet="Organizations">
+                <ScalarProperty Name="OrganizationID" ColumnName="OrganizationID" />
+                <ScalarProperty Name="OrganizationName" ColumnName="OrganizationName" />
+                <ScalarProperty Name="OrganizationType" ColumnName="OrganizationType" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
+                <ScalarProperty Name="ContactPerson" ColumnName="ContactPerson" />
+                <ScalarProperty Name="ContactPersonPhone" ColumnName="ContactPersonPhone" />
+                <ScalarProperty Name="Website" ColumnName="Website" />
+                <ScalarProperty Name="Notes" ColumnName="Notes" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="LastMeetingDate" ColumnName="LastMeetingDate" />
+                <ScalarProperty Name="MeetingCount" ColumnName="MeetingCount" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SystemSettings">
+            <EntityTypeMapping TypeName="AppointmentModel.SystemSetting">
+              <MappingFragment StoreEntitySet="SystemSettings">
+                <ScalarProperty Name="SettingID" ColumnName="SettingID" />
+                <ScalarProperty Name="SettingName" ColumnName="SettingName" />
+                <ScalarProperty Name="SettingValue" ColumnName="SettingValue" />
+                <ScalarProperty Name="SettingDescription" ColumnName="SettingDescription" />
+                <ScalarProperty Name="Category" ColumnName="Category" />
+                <ScalarProperty Name="LastModified" ColumnName="LastModified" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AlertsViews">
+            <EntityTypeMapping TypeName="AppointmentModel.AlertsView">
+              <MappingFragment StoreEntitySet="AlertsView">
+                <ScalarProperty Name="AlertType" ColumnName="AlertType" />
+                <ScalarProperty Name="AppointmentID" ColumnName="AppointmentID" />
+                <ScalarProperty Name="ParticipantName" ColumnName="ParticipantName" />
+                <ScalarProperty Name="AppointmentDateShamsi" ColumnName="AppointmentDateShamsi" />
+                <ScalarProperty Name="ScheduledTime" ColumnName="ScheduledTime" />
+                <ScalarProperty Name="Subject" ColumnName="Subject" />
+                <ScalarProperty Name="Priority" ColumnName="Priority" />
+                <ScalarProperty Name="MinutesLate" ColumnName="MinutesLate" />
+                <ScalarProperty Name="LocationName" ColumnName="LocationName" />
+                <ScalarProperty Name="AlertIcon" ColumnName="AlertIcon" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AppointmentSearchViews">
+            <EntityTypeMapping TypeName="AppointmentModel.AppointmentSearchView">
+              <MappingFragment StoreEntitySet="AppointmentSearchView">
+                <ScalarProperty Name="AppointmentID" ColumnName="AppointmentID" />
+                <ScalarProperty Name="تاریخ_شمسی" ColumnName="تاریخ شمسی" />
+                <ScalarProperty Name="نوع_ملاقات" ColumnName="نوع ملاقات" />
+                <ScalarProperty Name="نام_طرف_ملاقات" ColumnName="نام طرف ملاقات" />
+                <ScalarProperty Name="کد_ملی_شناسه" ColumnName="کد ملی/شناسه" />
+                <ScalarProperty Name="سمت_نماینده" ColumnName="سمت/نماینده" />
+                <ScalarProperty Name="نوع_حضور" ColumnName="نوع حضور" />
+                <ScalarProperty Name="توضیح_گروه" ColumnName="توضیح گروه" />
+                <ScalarProperty Name="موضوع" ColumnName="موضوع" />
+                <ScalarProperty Name="نوع_جلسه" ColumnName="نوع جلسه" />
+                <ScalarProperty Name="مکان" ColumnName="مکان" />
+                <ScalarProperty Name="نوع_مکان" ColumnName="نوع مکان" />
+                <ScalarProperty Name="زمان_شروع" ColumnName="زمان شروع" />
+                <ScalarProperty Name="زمان_پایان" ColumnName="زمان پایان" />
+                <ScalarProperty Name="مدت_برنامه_ریزی__دقیقه_" ColumnName="مدت برنامه‌ریزی (دقیقه)" />
+                <ScalarProperty Name="وضعیت" ColumnName="وضعیت" />
+                <ScalarProperty Name="اولویت" ColumnName="اولویت" />
+                <ScalarProperty Name="زمان_واقعی_شروع" ColumnName="زمان واقعی شروع" />
+                <ScalarProperty Name="زمان_واقعی_پایان" ColumnName="زمان واقعی پایان" />
+                <ScalarProperty Name="مدت_زمان_واقعی" ColumnName="مدت زمان واقعی" />
+                <ScalarProperty Name="تاریخ_ثبت" ColumnName="تاریخ ثبت" />
+                <ScalarProperty Name="یادداشت_ها" ColumnName="یادداشت‌ها" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ExternalMeetingsViews">
+            <EntityTypeMapping TypeName="AppointmentModel.ExternalMeetingsView">
+              <MappingFragment StoreEntitySet="ExternalMeetingsView">
+                <ScalarProperty Name="AppointmentID" ColumnName="AppointmentID" />
+                <ScalarProperty Name="AppointmentDateShamsi" ColumnName="AppointmentDateShamsi" />
+                <ScalarProperty Name="ParticipantName" ColumnName="ParticipantName" />
+                <ScalarProperty Name="MeetingSize" ColumnName="MeetingSize" />
+                <ScalarProperty Name="Subject" ColumnName="Subject" />
+                <ScalarProperty Name="LocationName" ColumnName="LocationName" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="TravelTimeMinutes" ColumnName="TravelTimeMinutes" />
+                <ScalarProperty Name="StartTime" ColumnName="StartTime" />
+                <ScalarProperty Name="EndTime" ColumnName="EndTime" />
+                <ScalarProperty Name="Duration" ColumnName="Duration" />
+                <ScalarProperty Name="DepartureTime" ColumnName="DepartureTime" />
+                <ScalarProperty Name="ReturnTime" ColumnName="ReturnTime" />
+                <ScalarProperty Name="TotalTravelMinutes" ColumnName="TotalTravelMinutes" />
+                <ScalarProperty Name="AccompanyingPersons" ColumnName="AccompanyingPersons" />
+                <ScalarProperty Name="AppointmentStatus" ColumnName="AppointmentStatus" />
+                <ScalarProperty Name="Priority" ColumnName="Priority" />
+                <ScalarProperty Name="Notes" ColumnName="Notes" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LocationUsageAnalysisViews">
+            <EntityTypeMapping TypeName="AppointmentModel.LocationUsageAnalysisView">
+              <MappingFragment StoreEntitySet="LocationUsageAnalysisView">
+                <ScalarProperty Name="LocationName" ColumnName="LocationName" />
+                <ScalarProperty Name="LocationType" ColumnName="LocationType" />
+                <ScalarProperty Name="Capacity" ColumnName="Capacity" />
+                <ScalarProperty Name="TravelTimeMinutes" ColumnName="TravelTimeMinutes" />
+                <ScalarProperty Name="TotalUsage" ColumnName="TotalUsage" />
+                <ScalarProperty Name="TotalPeople" ColumnName="TotalPeople" />
+                <ScalarProperty Name="UsagePercent" ColumnName="UsagePercent" />
+                <ScalarProperty Name="OverCapacityMeetings" ColumnName="OverCapacityMeetings" />
+                <ScalarProperty Name="TotalMinutes" ColumnName="TotalMinutes" />
+                <ScalarProperty Name="TotalHours" ColumnName="TotalHours" />
+                <ScalarProperty Name="LastUsedDate" ColumnName="LastUsedDate" />
+                <ScalarProperty Name="AvgGroupSize" ColumnName="AvgGroupSize" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ParticipantsDropdownViews">
+            <EntityTypeMapping TypeName="AppointmentModel.ParticipantsDropdownView">
+              <MappingFragment StoreEntitySet="ParticipantsDropdownView">
+                <ScalarProperty Name="ParticipantType" ColumnName="ParticipantType" />
+                <ScalarProperty Name="ParticipantID" ColumnName="ParticipantID" />
+                <ScalarProperty Name="DisplayName" ColumnName="DisplayName" />
+                <ScalarProperty Name="ParticipantName" ColumnName="ParticipantName" />
+                <ScalarProperty Name="MeetingCount" ColumnName="MeetingCount" />
+                <ScalarProperty Name="LastMeetingDate" ColumnName="LastMeetingDate" />
+                <ScalarProperty Name="TypeIcon" ColumnName="TypeIcon" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SystemPerformanceReportViews">
+            <EntityTypeMapping TypeName="AppointmentModel.SystemPerformanceReportView">
+              <MappingFragment StoreEntitySet="SystemPerformanceReportView">
+                <ScalarProperty Name="Category" ColumnName="Category" />
+                <ScalarProperty Name="TotalRecords" ColumnName="TotalRecords" />
+                <ScalarProperty Name="Last30Days" ColumnName="Last30Days" />
+                <ScalarProperty Name="Last7Days" ColumnName="Last7Days" />
+                <ScalarProperty Name="Today" ColumnName="Today" />
+                <ScalarProperty Name="CompletedMeetings" ColumnName="CompletedMeetings" />
+                <ScalarProperty Name="CancelledMeetings" ColumnName="CancelledMeetings" />
+                <ScalarProperty Name="CompletionRate" ColumnName="CompletionRate" />
+                <ScalarProperty Name="TotalActualMinutes" ColumnName="TotalActualMinutes" />
+                <ScalarProperty Name="TotalActualHours" ColumnName="TotalActualHours" />
+                <ScalarProperty Name="TotalDelayMinutes" ColumnName="TotalDelayMinutes" />
+                <ScalarProperty Name="AvgDelayMinutes" ColumnName="AvgDelayMinutes" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SystemStatsViews">
+            <EntityTypeMapping TypeName="AppointmentModel.SystemStatsView">
+              <MappingFragment StoreEntitySet="SystemStatsView">
+                <ScalarProperty Name="Period" ColumnName="Period" />
+                <ScalarProperty Name="TotalMeetings" ColumnName="TotalMeetings" />
+                <ScalarProperty Name="IncomingMeetings" ColumnName="IncomingMeetings" />
+                <ScalarProperty Name="OutgoingMeetings" ColumnName="OutgoingMeetings" />
+                <ScalarProperty Name="IndividualMeetings" ColumnName="IndividualMeetings" />
+                <ScalarProperty Name="OrganizationMeetings" ColumnName="OrganizationMeetings" />
+                <ScalarProperty Name="GroupMeetings" ColumnName="GroupMeetings" />
+                <ScalarProperty Name="TotalPeople" ColumnName="TotalPeople" />
+                <ScalarProperty Name="UrgentMeetings" ColumnName="UrgentMeetings" />
+                <ScalarProperty Name="CompletedMeetings" ColumnName="CompletedMeetings" />
+                <ScalarProperty Name="ExternalMeetings" ColumnName="ExternalMeetings" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TodayAppointmentsViews">
+            <EntityTypeMapping TypeName="AppointmentModel.TodayAppointmentsView">
+              <MappingFragment StoreEntitySet="TodayAppointmentsView">
+                <ScalarProperty Name="AppointmentID" ColumnName="AppointmentID" />
+                <ScalarProperty Name="AppointmentType" ColumnName="AppointmentType" />
+                <ScalarProperty Name="AppointmentTypeText" ColumnName="AppointmentTypeText" />
+                <ScalarProperty Name="ParticipantName" ColumnName="ParticipantName" />
+                <ScalarProperty Name="ParticipantID" ColumnName="ParticipantID" />
+                <ScalarProperty Name="ParticipantRole" ColumnName="ParticipantRole" />
+                <ScalarProperty Name="ParticipantIcon" ColumnName="ParticipantIcon" />
+                <ScalarProperty Name="GroupInfo" ColumnName="GroupInfo" />
+                <ScalarProperty Name="GroupDescription" ColumnName="GroupDescription" />
+                <ScalarProperty Name="Subject" ColumnName="Subject" />
+                <ScalarProperty Name="MeetingType" ColumnName="MeetingType" />
+                <ScalarProperty Name="LocationName" ColumnName="LocationName" />
+                <ScalarProperty Name="LocationType" ColumnName="LocationType" />
+                <ScalarProperty Name="Capacity" ColumnName="Capacity" />
+                <ScalarProperty Name="TravelTimeMinutes" ColumnName="TravelTimeMinutes" />
+                <ScalarProperty Name="StartTime" ColumnName="StartTime" />
+                <ScalarProperty Name="EndTime" ColumnName="EndTime" />
+                <ScalarProperty Name="ScheduledDuration" ColumnName="ScheduledDuration" />
+                <ScalarProperty Name="AppointmentStatus" ColumnName="AppointmentStatus" />
+                <ScalarProperty Name="Priority" ColumnName="Priority" />
+                <ScalarProperty Name="PriorityIcon" ColumnName="PriorityIcon" />
+                <ScalarProperty Name="ActualStart" ColumnName="ActualStart" />
+                <ScalarProperty Name="ActualEnd" ColumnName="ActualEnd" />
+                <ScalarProperty Name="ActualDuration" ColumnName="ActualDuration" />
+                <ScalarProperty Name="CapacityStatus" ColumnName="CapacityStatus" />
+                <ScalarProperty Name="LateStatus" ColumnName="LateStatus" />
+                <ScalarProperty Name="AccompanyingPersons" ColumnName="AccompanyingPersons" />
+                <ScalarProperty Name="Notes" ColumnName="Notes" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TopIndividualsViews">
+            <EntityTypeMapping TypeName="AppointmentModel.TopIndividualsView">
+              <MappingFragment StoreEntitySet="TopIndividualsView">
+                <ScalarProperty Name="NationalCode" ColumnName="NationalCode" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="Position" ColumnName="Position" />
+                <ScalarProperty Name="OrganizationDept" ColumnName="OrganizationDept" />
+                <ScalarProperty Name="TotalMeetings" ColumnName="TotalMeetings" />
+                <ScalarProperty Name="GroupMeetings" ColumnName="GroupMeetings" />
+                <ScalarProperty Name="IndividualMeetings" ColumnName="IndividualMeetings" />
+                <ScalarProperty Name="TotalMinutes" ColumnName="TotalMinutes" />
+                <ScalarProperty Name="TotalHours" ColumnName="TotalHours" />
+                <ScalarProperty Name="AvgDurationMinutes" ColumnName="AvgDurationMinutes" />
+                <ScalarProperty Name="LastMeetingDate" ColumnName="LastMeetingDate" />
+                <ScalarProperty Name="LastMeetingShamsi" ColumnName="LastMeetingShamsi" />
+                <ScalarProperty Name="FirstMeetingDate" ColumnName="FirstMeetingDate" />
+                <ScalarProperty Name="UrgentMeetings" ColumnName="UrgentMeetings" />
+                <ScalarProperty Name="ShowUpRate" ColumnName="ShowUpRate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TopOrganizationsViews">
+            <EntityTypeMapping TypeName="AppointmentModel.TopOrganizationsView">
+              <MappingFragment StoreEntitySet="TopOrganizationsView">
+                <ScalarProperty Name="OrganizationName" ColumnName="OrganizationName" />
+                <ScalarProperty Name="OrganizationType" ColumnName="OrganizationType" />
+                <ScalarProperty Name="ContactPerson" ColumnName="ContactPerson" />
+                <ScalarProperty Name="ContactPersonPhone" ColumnName="ContactPersonPhone" />
+                <ScalarProperty Name="TotalMeetings" ColumnName="TotalMeetings" />
+                <ScalarProperty Name="GroupMeetings" ColumnName="GroupMeetings" />
+                <ScalarProperty Name="TotalGroupParticipants" ColumnName="TotalGroupParticipants" />
+                <ScalarProperty Name="TheyVisitedUs" ColumnName="TheyVisitedUs" />
+                <ScalarProperty Name="WeVisitedThem" ColumnName="WeVisitedThem" />
+                <ScalarProperty Name="LastMeetingDate" ColumnName="LastMeetingDate" />
+                <ScalarProperty Name="LastMeetingShamsi" ColumnName="LastMeetingShamsi" />
+                <ScalarProperty Name="CompletionRate" ColumnName="CompletionRate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="WeeklyDetailedStatsViews">
+            <EntityTypeMapping TypeName="AppointmentModel.WeeklyDetailedStatsView">
+              <MappingFragment StoreEntitySet="WeeklyDetailedStatsView">
+                <ScalarProperty Name="AppointmentDateShamsi" ColumnName="AppointmentDateShamsi" />
+                <ScalarProperty Name="AppointmentDate" ColumnName="AppointmentDate" />
+                <ScalarProperty Name="TotalAppointments" ColumnName="TotalAppointments" />
+                <ScalarProperty Name="TotalPeople" ColumnName="TotalPeople" />
+                <ScalarProperty Name="IncomingMeetings" ColumnName="IncomingMeetings" />
+                <ScalarProperty Name="OutgoingMeetings" ColumnName="OutgoingMeetings" />
+                <ScalarProperty Name="GroupMeetings" ColumnName="GroupMeetings" />
+                <ScalarProperty Name="UrgentMeetings" ColumnName="UrgentMeetings" />
+                <ScalarProperty Name="TotalMinutes" ColumnName="TotalMinutes" />
+                <ScalarProperty Name="TotalHours" ColumnName="TotalHours" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="CheckInAppointmentSp" FunctionName="AppointmentModel.Store.CheckInAppointmentSp">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="AppointmentModel.CheckInAppointmentSp_Result">
+                <ScalarProperty Name="Result" ColumnName="Result" />
+                <ScalarProperty Name="CheckInTime" ColumnName="CheckInTime" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="CheckOutAppointmentSp" FunctionName="AppointmentModel.Store.CheckOutAppointmentSp">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="AppointmentModel.CheckOutAppointmentSp_Result">
+                <ScalarProperty Name="Result" ColumnName="Result" />
+                <ScalarProperty Name="CheckOutTime" ColumnName="CheckOutTime" />
+                <ScalarProperty Name="DurationMinutes" ColumnName="DurationMinutes" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetTodayAppointmentsSp" FunctionName="AppointmentModel.Store.GetTodayAppointmentsSp">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="AppointmentModel.GetTodayAppointmentsSp_Result">
+                <ScalarProperty Name="AppointmentID" ColumnName="AppointmentID" />
+                <ScalarProperty Name="AppointmentType" ColumnName="AppointmentType" />
+                <ScalarProperty Name="AppointmentTypeText" ColumnName="AppointmentTypeText" />
+                <ScalarProperty Name="ParticipantName" ColumnName="ParticipantName" />
+                <ScalarProperty Name="ParticipantID" ColumnName="ParticipantID" />
+                <ScalarProperty Name="ParticipantRole" ColumnName="ParticipantRole" />
+                <ScalarProperty Name="ParticipantIcon" ColumnName="ParticipantIcon" />
+                <ScalarProperty Name="GroupInfo" ColumnName="GroupInfo" />
+                <ScalarProperty Name="GroupDescription" ColumnName="GroupDescription" />
+                <ScalarProperty Name="Subject" ColumnName="Subject" />
+                <ScalarProperty Name="MeetingType" ColumnName="MeetingType" />
+                <ScalarProperty Name="LocationName" ColumnName="LocationName" />
+                <ScalarProperty Name="LocationType" ColumnName="LocationType" />
+                <ScalarProperty Name="Capacity" ColumnName="Capacity" />
+                <ScalarProperty Name="TravelTimeMinutes" ColumnName="TravelTimeMinutes" />
+                <ScalarProperty Name="StartTime" ColumnName="StartTime" />
+                <ScalarProperty Name="EndTime" ColumnName="EndTime" />
+                <ScalarProperty Name="ScheduledDuration" ColumnName="ScheduledDuration" />
+                <ScalarProperty Name="AppointmentStatus" ColumnName="AppointmentStatus" />
+                <ScalarProperty Name="Priority" ColumnName="Priority" />
+                <ScalarProperty Name="PriorityIcon" ColumnName="PriorityIcon" />
+                <ScalarProperty Name="ActualStart" ColumnName="ActualStart" />
+                <ScalarProperty Name="ActualEnd" ColumnName="ActualEnd" />
+                <ScalarProperty Name="ActualDuration" ColumnName="ActualDuration" />
+                <ScalarProperty Name="CapacityStatus" ColumnName="CapacityStatus" />
+                <ScalarProperty Name="LateStatus" ColumnName="LateStatus" />
+                <ScalarProperty Name="AccompanyingPersons" ColumnName="AccompanyingPersons" />
+                <ScalarProperty Name="Notes" ColumnName="Notes" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SearchAppointmentsSp" FunctionName="AppointmentModel.Store.SearchAppointmentsSp">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="AppointmentModel.SearchAppointmentsSp_Result">
+                <ScalarProperty Name="AppointmentID" ColumnName="AppointmentID" />
+                <ScalarProperty Name="تاریخ_شمسی" ColumnName="تاریخ شمسی" />
+                <ScalarProperty Name="نوع_ملاقات" ColumnName="نوع ملاقات" />
+                <ScalarProperty Name="نام_طرف_ملاقات" ColumnName="نام طرف ملاقات" />
+                <ScalarProperty Name="کد_ملی_شناسه" ColumnName="کد ملی/شناسه" />
+                <ScalarProperty Name="سمت_نماینده" ColumnName="سمت/نماینده" />
+                <ScalarProperty Name="نوع_حضور" ColumnName="نوع حضور" />
+                <ScalarProperty Name="توضیح_گروه" ColumnName="توضیح گروه" />
+                <ScalarProperty Name="موضوع" ColumnName="موضوع" />
+                <ScalarProperty Name="نوع_جلسه" ColumnName="نوع جلسه" />
+                <ScalarProperty Name="مکان" ColumnName="مکان" />
+                <ScalarProperty Name="نوع_مکان" ColumnName="نوع مکان" />
+                <ScalarProperty Name="زمان_شروع" ColumnName="زمان شروع" />
+                <ScalarProperty Name="زمان_پایان" ColumnName="زمان پایان" />
+                <ScalarProperty Name="مدت_برنامه‌ریزی__دقیقه_" ColumnName="مدت برنامه‌ریزی (دقیقه)" />
+                <ScalarProperty Name="وضعیت" ColumnName="وضعیت" />
+                <ScalarProperty Name="اولویت" ColumnName="اولویت" />
+                <ScalarProperty Name="زمان_واقعی_شروع" ColumnName="زمان واقعی شروع" />
+                <ScalarProperty Name="زمان_واقعی_پایان" ColumnName="زمان واقعی پایان" />
+                <ScalarProperty Name="مدت_زمان_واقعی" ColumnName="مدت زمان واقعی" />
+                <ScalarProperty Name="تاریخ_ثبت" ColumnName="تاریخ ثبت" />
+                <ScalarProperty Name="یادداشت‌ها" ColumnName="یادداشت‌ها" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="UpdateParticipantStatsSp" FunctionName="AppointmentModel.Store.UpdateParticipantStatsSp" />
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
